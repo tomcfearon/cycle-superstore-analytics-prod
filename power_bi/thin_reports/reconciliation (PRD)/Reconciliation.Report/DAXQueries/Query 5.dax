@@ -1,0 +1,31 @@
+DEFINE
+    VAR __DateFilter =
+        FILTER (
+            ALL ( '41 - Document Date'[Date] ),
+            '41 - Document Date'[Date] >= DATE ( 2025, 1, 1 )
+                && '41 - Document Date'[Date] <= DATE ( 2025, 12, 31 )
+        )
+
+EVALUATE
+    FILTER (
+        SUMMARIZECOLUMNS (
+            '42 - Product'[ERP Brand],
+            '42 - Product'[Is Distribution],
+            __DateFilter,
+            "P2", [55 - P2],
+            "Sale Value", [55 - Total Sale Value],
+            "Profit", [55 - Sales Gross Profit],
+            "Margin", [55 - Margin % ]
+        ),
+        [P2] = 1
+    )
+ORDER BY
+    [Sale Value] DESC
+
+EVALUATE
+    ROW (
+        "View", "Page totals",
+        "Sale Value", CALCULATE ( [55 - Total Sale Value], __DateFilter ),
+        "Profit", CALCULATE ( [55 - Sales Gross Profit], __DateFilter ),
+        "Margin", CALCULATE ( [55 - Margin % ], __DateFilter )
+    )

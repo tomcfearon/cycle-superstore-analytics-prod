@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "9549198f4e1cc72c3e1a",
+  "position": {
+    "x": 498.57142857142861,
+    "y": 160,
+    "z": 3000,
+    "height": 431.42857142857144,
+    "width": 544.28571428571433,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Category Type"
+                }
+              },
+              "queryRef": "42 - Product.Category Type",
+              "nativeQueryRef": "Category Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Subcategory Type"
+                }
+              },
+              "queryRef": "42 - Product.Subcategory Type",
+              "nativeQueryRef": "Subcategory Type"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

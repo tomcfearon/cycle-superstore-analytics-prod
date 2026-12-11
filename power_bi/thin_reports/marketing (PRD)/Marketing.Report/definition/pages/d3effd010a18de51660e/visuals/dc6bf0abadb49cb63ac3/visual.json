@@ -1,0 +1,318 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "dc6bf0abadb49cb63ac3",
+  "position": {
+    "x": 407.12186689714781,
+    "y": 0,
+    "z": 1000,
+    "height": 221.2618841832325,
+    "width": 872.87813310285219,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "51 - Google Ads Campaign"
+                    }
+                  },
+                  "Property": "Campaign Name"
+                }
+              },
+              "queryRef": "51 - Google Ads Campaign.Campaign Name",
+              "nativeQueryRef": "Campaign Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Ads Impressions"
+                }
+              },
+              "queryRef": "15 - Google Ads Campaign Stats.Ads Impressions",
+              "nativeQueryRef": "Ads Impressions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Ads Clicks"
+                }
+              },
+              "queryRef": "15 - Google Ads Campaign Stats.Ads Clicks",
+              "nativeQueryRef": "Ads Clicks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Cost Per Thousand Impressions (CPM)"
+                }
+              },
+              "queryRef": "00 - Measures.Cost Per Impression",
+              "nativeQueryRef": "CPM",
+              "displayName": "CPM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Cost Per Click"
+                }
+              },
+              "queryRef": "00 - Measures.Cost Per Click",
+              "nativeQueryRef": "CPC",
+              "displayName": "CPC"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "Ads Impressions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'wf_standard-font, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64.60382948225418D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "00 - Measures.Cost Per Impression"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "300.07953176009175D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "51 - Google Ads Campaign.Campaign Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135.85047160281155D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "15 - Google Ads Campaign Stats.Ads Impressions"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.8504739272875D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "15 - Google Ads Campaign Stats.Ads Clicks"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "51.85047258771414D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "00 - Measures.Cost Per Click"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "51 - Google Ads Campaign.Campaign Name"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1ae9efdc015ceeb00727",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "51 - Google Ads Campaign"
+              }
+            },
+            "Property": "Campaign Name"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "da9bf53b1e076eed9bd0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Ads Impressions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4084dfa0be1a163e51dd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Ads Clicks"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cc8f0e9ec9be880c53c5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Cost Per Thousand Impressions (CPM)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fae2c34d0ed3ad4889ce",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Cost Per Click"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

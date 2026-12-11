@@ -1,0 +1,107 @@
+table '19 - Employee Payroll'
+	lineageTag: e331d053-555d-4a94-8048-3ed78ac9ec31
+
+	measure 'Hours Worked' = SUM([Hours])
+		lineageTag: c449573e-7848-4940-b764-a12b3463fb77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Bizimply Reference Number'
+		dataType: string
+		isHidden
+		lineageTag: 8e8b11e4-7352-4e7f-b534-4bbc8991fd1a
+		summarizeBy: none
+		sourceColumn: Bizimply Reference Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 03cfb69a-0569-46ef-b2f3-18e8d4ab06ef
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 46cff539-4c27-4f87-8c95-fb7990900920
+		summarizeBy: none
+		sourceColumn: Week Start Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Shift Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1b342b23-d839-424f-9e71-ffa9cbee6650
+		summarizeBy: none
+		sourceColumn: Shift Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hours
+		dataType: double
+		lineageTag: 60847a4f-d0a8-4e3d-94f4-2a9c8fc6327e
+		summarizeBy: sum
+		sourceColumn: Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Base Pay Rate'
+		dataType: decimal
+		lineageTag: 1203ef8b-38c8-46c6-a1df-276a1e5b2e6c
+		summarizeBy: sum
+		sourceColumn: Base Pay Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Paid Amount Per Week'
+		dataType: decimal
+		lineageTag: ec4fc783-af80-4a98-984d-37d87f85d635
+		summarizeBy: sum
+		sourceColumn: Paid Amount Per Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This shows if we were able to connect the employee from the payroll system to the main ERP. 
+	column 'Is Employee Unmatched'
+		dataType: int64
+		formatString: 0
+		lineageTag: b2cf0ddf-f0a9-4346-b8ac-f0b4c029f6e1
+		summarizeBy: sum
+		sourceColumn: Is Employee Unmatched
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '19 - Employee Payroll' = m
+		mode: import
+		queryGroup: Facts
+		source =
+				let
+					Source = Sql.Databases("css-sql-prd-neu.database.windows.net"),
+					#"database" = Source{[Name = #"Database"]}[Data],
+				  Navigation = database{[Schema = "dbo", Item = "19 - Employee Payroll Hours"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(Navigation, {{"Base Pay Rate", Currency.Type}, {"Paid Amount Per Week", Currency.Type}})
+				in
+					#"Changed column type"
+
+	annotation PBI_ResultType = Exception
+

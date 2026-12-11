@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "be267b0545df00b549c6",
+  "position": {
+    "x": 590.87276550998956,
+    "y": 60.567823343848588,
+    "z": 10000,
+    "height": 308.22292323869613,
+    "width": 218.0441640378549,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Brand"
+                }
+              },
+              "queryRef": "42 - Product.Brand",
+              "nativeQueryRef": "Brand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Retail In-Store Gross Profit YTD CY"
+                }
+              },
+              "queryRef": "00 - Measures.Retail In-Store Gross Profit YTD CY",
+              "nativeQueryRef": " Gross Profit",
+              "displayName": " Gross Profit"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "Retail In-Store Gross Profit YTD CY"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

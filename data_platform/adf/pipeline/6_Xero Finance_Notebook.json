@@ -1,0 +1,40 @@
+{
+	"name": "6_Xero Finance_Notebook",
+	"properties": {
+		"activities": [
+			{
+				"name": "AzureFunctionXero",
+				"type": "AzureFunctionActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"functionName": "sync_xero_finance",
+					"body": {
+						"dwh_db_name": "@{pipeline().globalParameters.DWH_DB_Name}"
+					},
+					"method": "POST"
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureFunction_Xero",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"variables": {
+			"vInvoicePageMarkers": {
+				"type": "Array"
+			},
+			"vBankTransactionPageMarkers": {
+				"type": "Array"
+			}
+		},
+		"annotations": []
+	}
+}

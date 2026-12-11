@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "f11b55b17d7149244a82",
+  "position": {
+    "x": 300.14721345951631,
+    "y": 60.567823343848588,
+    "z": 9000,
+    "height": 308.22292323869613,
+    "width": 271.882229232387,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "44 - Employee"
+                    }
+                  },
+                  "Property": "Employee Name"
+                }
+              },
+              "queryRef": "44 - Employee.Employee Name",
+              "nativeQueryRef": "Salesperson",
+              "displayName": "Salesperson"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Trade Gross Profit YTD CY"
+                }
+              },
+              "queryRef": "00 - Measures.Trade Gross Profit YTD CY",
+              "nativeQueryRef": " Gross Profit ",
+              "displayName": " Gross Profit "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "Trade Gross Profit YTD CY"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.07384693572402D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "44 - Employee.Employee Name"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

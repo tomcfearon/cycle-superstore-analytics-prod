@@ -1,0 +1,2 @@
+CREATE USER [css-analytics-platform-cycle-superstore-analytics-eacf311f-2dc8-4653-847d-09e048a50e18] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_owner ADD MEMBER [css-analytics-platform-cycle-superstore-analytics-eacf311f-2dc8-4653-847d-09e048a50e18];

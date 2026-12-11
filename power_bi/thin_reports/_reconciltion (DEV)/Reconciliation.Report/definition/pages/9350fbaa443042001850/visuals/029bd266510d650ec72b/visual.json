@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "029bd266510d650ec72b",
+  "position": {
+    "x": 21.215469613259668,
+    "y": 439.86740331491711,
+    "z": 14500,
+    "height": 260.24309392265195,
+    "width": 1238.9834254143645,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "41 - Document Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "41 - Document Date.Date",
+              "nativeQueryRef": "Date1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Qty Till Transactions"
+                }
+              },
+              "queryRef": "00 - Measures.Qty Sundry (ERP)",
+              "nativeQueryRef": "Qty Sundry",
+              "displayName": "Qty Sundry"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Total Value Till Transactions"
+                }
+              },
+              "queryRef": "00 - Measures.55 - Total Value Till Transactions",
+              "nativeQueryRef": "Total Value Sundry",
+              "displayName": "Total Value Sundry"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Qty Invoice Orders"
+                }
+              },
+              "queryRef": "00 - Measures.Qty Invoice (ERP)",
+              "nativeQueryRef": "Qty Invoice",
+              "displayName": "Qty Invoice"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Total Value Invoice Orders"
+                }
+              },
+              "queryRef": "00 - Measures.55 - Total Value Invoice Orders",
+              "nativeQueryRef": "Total Value Invoice",
+              "displayName": "Total Value Invoice"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Qty Service Orders"
+                }
+              },
+              "queryRef": "00 - Measures.55 - Qty Service Orders",
+              "nativeQueryRef": "Qty Service",
+              "displayName": "Qty Service"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "55 - Total Value Service Orders"
+                }
+              },
+              "queryRef": "00 - Measures.55 - Total Value Service Orders",
+              "nativeQueryRef": "55 - Total Value Service Orders",
+              "displayName": "Total Value Service"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "55 - Total Value Till Transactions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "00 - Measures.Qty Invoice (ERP)"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "00 - Measures.Qty Sundry (ERP)"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1a9cfa410c3e8b1a3d61",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "55 - P6"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "0",
+              "Entity": "00 - Measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "0"
+                        }
+                      },
+                      "Property": "55 - P6"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

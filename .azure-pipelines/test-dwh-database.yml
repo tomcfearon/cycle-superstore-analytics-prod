@@ -1,0 +1,53 @@
+trigger: none
+pr: none # PR triggers for Azure Repos are configured via Branch Policies (see below)
+
+parameters:
+  - name: confirmReset
+    displayName: 'Confirm destructive reset of css-dwh-test (manual runs only)'
+    type: string
+    default: 'DO NOT RESET'
+    values:
+      - 'DO NOT RESET'
+      - 'RESET css-dwh-test'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  SQL_SERVER_FQDN: 'css-sql-prd-neu.database.windows.net'
+  SQL_DATABASE: 'css-dwh-test'
+  TEST_LOG: 'artifacts/css-dwh-test.log'
+  AZURE_SERVICE_CONNECTION: 'Azure-Prod'
+
+jobs:
+  - job: DatabaseTest
+    displayName: 'Publish and test warehouse'
+    steps:
+      - task: UseDotNet@2
+        displayName: 'Set up .NET SDK'
+        inputs:
+          packageType: 'sdk'
+          version: '8.0.x'
+
+      - task: AzureCLI@2
+        displayName: 'Run DWH database test suite'
+        inputs:
+          azureSubscription: '$(AZURE_SERVICE_CONNECTION)'
+          scriptType: 'pscore'
+          scriptLocation: 'scriptPath'
+          scriptPath: 'data_platform/ops/test-dwh.ps1'
+          arguments: >-
+            -SqlServerFqdn "$(SQL_SERVER_FQDN)"
+            -SqlDatabase "$(SQL_DATABASE)"
+            -BuildId "$(Build.BuildId)"
+            -BuildReason "$(Build.Reason)"
+            -ConfirmReset "${{ parameters.confirmReset }}"
+            -TestLogPath "$(TEST_LOG)"
+
+      - task: PublishPipelineArtifact@1
+        displayName: 'Upload database test log'
+        condition: always()
+        inputs:
+          targetPath: '$(TEST_LOG)'
+          artifact: 'css-dwh-test-$(Build.BuildId)'
+          publishLocation: 'pipeline'

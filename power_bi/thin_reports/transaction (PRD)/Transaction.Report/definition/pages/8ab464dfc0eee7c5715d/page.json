@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8ab464dfc0eee7c5715d",
+  "displayName": "Retail Web Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "00eca9ef7161d67749c8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "45 - Order Channel"
+              }
+            },
+            "Property": "Order Channel"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "4",
+              "Entity": "45 - Order Channel",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "4"
+                          }
+                        },
+                        "Property": "Order Channel"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Web'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "e36f8f327278202e01ec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "43 - Customer"
+              }
+            },
+            "Property": "Retail/Trade"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "4",
+              "Entity": "43 - Customer",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "4"
+                          }
+                        },
+                        "Property": "Retail/Trade"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Retail'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b950cf62b152252052e0",
+      "target": "d054ca8c3993448c8dbb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9c7ab90caaa802402185",
+      "target": "d054ca8c3993448c8dbb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9c7ab90caaa802402185",
+      "target": "1c3206b7045e1b11c22d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6ad09c33d38b7e17be93",
+      "target": "1c3206b7045e1b11c22d",
+      "type": "DataFilter"
+    }
+  ]
+}

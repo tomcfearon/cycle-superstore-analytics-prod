@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "690ac921f37337a05032",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 13000,
+    "height": 540,
+    "width": 610,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "ERP Brand"
+                }
+              },
+              "queryRef": "42 - Product.ERP Brand",
+              "nativeQueryRef": "Brand",
+              "displayName": "Brand"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Is Distribution"
+                }
+              },
+              "queryRef": "42 - Product.Is Distribution",
+              "nativeQueryRef": "Distribution",
+              "displayName": "Distribution"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Is Active"
+                }
+              },
+              "queryRef": "42 - Product.Is Active",
+              "nativeQueryRef": "Active",
+              "displayName": "Active"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Sundry Stock On Hand"
+                }
+              },
+              "queryRef": "00 - Measures.Sundry Stock On Hand",
+              "nativeQueryRef": "Sundry QOH",
+              "displayName": "Sundry QOH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Main Stock On Hand"
+                }
+              },
+              "queryRef": "00 - Measures.Main Stock On Hand",
+              "nativeQueryRef": "Main QOH",
+              "displayName": "Main QOH"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "Main Stock On Hand"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "115.27272615178794D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "42 - Product.Is Distribution"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

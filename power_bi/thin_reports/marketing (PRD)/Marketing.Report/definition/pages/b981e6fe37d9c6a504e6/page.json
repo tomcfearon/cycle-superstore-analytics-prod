@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b981e6fe37d9c6a504e6",
+  "displayName": "Google Ads Cost",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

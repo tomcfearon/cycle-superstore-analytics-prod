@@ -1,0 +1,19 @@
+{
+	"name": "LS_AzureFunction_Xero",
+	"properties": {
+		"annotations": [],
+		"type": "AzureFunction",
+		"typeProperties": {
+			"functionAppUrl": "https://func-css-ingest-dev-neu-ejfug9dwfbedejec.northeurope-01.azurewebsites.net",
+			"authentication": "Anonymous",
+			"functionKey": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "AzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "dev-funx-xero-key"
+			}
+		}
+	}
+}

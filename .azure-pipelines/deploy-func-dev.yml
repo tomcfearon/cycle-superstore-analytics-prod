@@ -1,0 +1,51 @@
+trigger:
+  branches:
+    include:
+      - Dev
+  paths:
+    include:
+      - data_platform/functions/xero_ingestion/*
+      - .azure-pipelines/deploy-func-dev.yml
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  AZURE_FUNCTIONAPP_PACKAGE_PATH: 'data_platform/functions/xero_ingestion'
+  PYTHON_VERSION: '3.12'
+  FUNCTION_APP_NAME: 'func-css-ingest-dev-neu'
+  AZURE_SERVICE_CONNECTION: 'Azure-Dev'
+
+jobs:
+  - job: BuildAndDeploy
+    displayName: 'Build and deploy Python Function App (Dev)'
+    steps:
+      - task: UsePythonVersion@0
+        displayName: 'Setup Python $(PYTHON_VERSION)'
+        inputs:
+          versionSpec: '$(PYTHON_VERSION)'
+
+      - script: |
+          python -m pip install --upgrade pip
+          python -m pip install --target=".python_packages/lib/site-packages" -r requirements.txt
+        workingDirectory: '$(AZURE_FUNCTIONAPP_PACKAGE_PATH)'
+        displayName: 'Install Python dependencies'
+
+      - task: ArchiveFiles@2
+        displayName: 'Zip Python app and packages'
+        inputs:
+          rootFolderOrFile: '$(AZURE_FUNCTIONAPP_PACKAGE_PATH)'
+          includeRootFolder: false
+          archiveType: 'zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/release.zip'
+          replaceExistingArchive: true
+
+      - task: AzureFunctionApp@2
+        displayName: 'Deploy to Azure Functions'
+        inputs:
+          azureSubscription: '$(AZURE_SERVICE_CONNECTION)'
+          appType: 'functionAppLinux'
+          appName: '$(FUNCTION_APP_NAME)'
+          package: '$(Build.ArtifactStagingDirectory)/release.zip'

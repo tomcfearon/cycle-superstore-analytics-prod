@@ -1,0 +1,263 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "031fd0346501ca3832eb",
+  "position": {
+    "x": 307.81563126252507,
+    "y": 7.6953907815631268,
+    "z": 1000,
+    "height": 175.71142284569137,
+    "width": 972.184368737475,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "51 - Google Ads Campaign"
+                    }
+                  },
+                  "Property": "Campaign Name"
+                }
+              },
+              "queryRef": "51 - Google Ads Campaign.Campaign Name",
+              "nativeQueryRef": "Campaign Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "15 - Google Ads Campaign Stats"
+                    }
+                  },
+                  "Property": "Ads Cost"
+                }
+              },
+              "queryRef": "15 - Google Ads Campaign Stats.Ads Cost",
+              "nativeQueryRef": "Ads Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Ads Clicks"
+                }
+              },
+              "queryRef": "00 - Measures.Ads Clicks",
+              "nativeQueryRef": "Ads Clicks"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Ads Impressions"
+                }
+              },
+              "queryRef": "00 - Measures.Ads Impressions",
+              "nativeQueryRef": "Ads Impressions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Purchase Count"
+                }
+              },
+              "queryRef": "00 - Measures.Purchase Count",
+              "nativeQueryRef": "Purchase Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Purchase Value"
+                }
+              },
+              "queryRef": "00 - Measures.Purchase Value",
+              "nativeQueryRef": "Purchase Value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.35397993754832D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "15 - Google Ads Campaign Stats.Ads Cost"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "902050e274080e0b70ad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "51 - Google Ads Campaign"
+              }
+            },
+            "Property": "Campaign Name"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "5",
+              "Entity": "51 - Google Ads Campaign",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "5"
+                          }
+                        },
+                        "Property": "Campaign Name"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Online Accessory Groups | Mid-Funnel'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "d3ce867898c420a6e9e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "41 - Document Date"
+              }
+            },
+            "Property": "Is Last 12 Completed Months 30Day Delay"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "4",
+              "Entity": "41 - Document Date",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "4"
+                          }
+                        },
+                        "Property": "Is Last 12 Completed Months 30Day Delay"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "b3b7f534ed6930050004",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "15 - Google Ads Campaign Stats"
+              }
+            },
+            "Property": "Ads Cost"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

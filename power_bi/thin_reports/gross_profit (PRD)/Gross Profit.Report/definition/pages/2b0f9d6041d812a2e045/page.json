@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2b0f9d6041d812a2e045",
+  "displayName": "Service",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "a637cf5c2b3db5962d35",
+      "target": "4e39382d9ec7431c6b26",
+      "type": "DataFilter"
+    },
+    {
+      "source": "af001ec2d90a95d44eab",
+      "target": "4e39382d9ec7431c6b26",
+      "type": "DataFilter"
+    },
+    {
+      "source": "af001ec2d90a95d44eab",
+      "target": "d2943c3b92ed095233a3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d2943c3b92ed095233a3",
+      "target": "b96cb63320004ecde6d0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d2943c3b92ed095233a3",
+      "target": "4e39382d9ec7431c6b26",
+      "type": "DataFilter"
+    }
+  ]
+}

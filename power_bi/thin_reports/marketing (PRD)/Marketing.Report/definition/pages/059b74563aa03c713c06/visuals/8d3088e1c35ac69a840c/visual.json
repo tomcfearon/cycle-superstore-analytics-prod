@@ -1,0 +1,278 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "8d3088e1c35ac69a840c",
+  "position": {
+    "x": 571.80327868852464,
+    "y": 0,
+    "z": 1,
+    "height": 156.06557377049182,
+    "width": 708.19672131147547,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "51 - Google Ads Campaign"
+                    }
+                  },
+                  "Property": "Campaign Name"
+                }
+              },
+              "queryRef": "51 - Google Ads Campaign.Campaign Name",
+              "nativeQueryRef": "Campaign Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Mid Store Visits + 4 Days"
+                }
+              },
+              "queryRef": "00 - Measures.Mid Store Visits + 4 Days",
+              "nativeQueryRef": "Est Visits",
+              "displayName": "Est Visits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "15 - Google Ads Campaign Stats"
+                    }
+                  },
+                  "Property": "Ads Cost"
+                }
+              },
+              "queryRef": "15 - Google Ads Campaign Stats.Ads Cost",
+              "nativeQueryRef": "Ads Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Cost Per Store Visit"
+                }
+              },
+              "queryRef": "00 - Measures.Cost Per Store Visit",
+              "nativeQueryRef": "Cost Per Store Visit"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86.4918010686153D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "00 - Measures.Mid Store Visits + 4 Days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.35397993754832D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "15 - Google Ads Campaign Stats.Ads Cost"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "902050e274080e0b70ad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "51 - Google Ads Campaign"
+              }
+            },
+            "Property": "Campaign Name"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "5",
+              "Entity": "51 - Google Ads Campaign",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "5"
+                          }
+                        },
+                        "Property": "Campaign Name"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Biking Groups | Mid-Funnel'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "473b9af46c0c5ac104b8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Mid Store Visits + 4 Days"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d3ce867898c420a6e9e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "41 - Document Date"
+              }
+            },
+            "Property": "Is Last 12 Completed Months 30Day Delay"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "4",
+              "Entity": "41 - Document Date",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "4"
+                          }
+                        },
+                        "Property": "Is Last 12 Completed Months 30Day Delay"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "4434fabbd7e7409c0852",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "15 - Google Ads Campaign Stats"
+              }
+            },
+            "Property": "Ads Cost"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "046210e098a48e6a1692",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "00 - Measures"
+              }
+            },
+            "Property": "Cost Per Store Visit"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

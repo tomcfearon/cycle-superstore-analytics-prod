@@ -1,0 +1,44 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - css-dwh-project/*
+      - data_platform/ops/deploy-dwh.ps1
+      - .azure-pipelines/deploy-dwh-prod.yml
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  SQL_SERVER_FQDN: 'css-sql-prd-neu.database.windows.net'
+  SQL_DATABASE: 'css-dwh-prod'
+  AZURE_SERVICE_CONNECTION: 'Azure-Prod'
+
+jobs:
+  - deployment: BuildAndDeploy
+    displayName: 'Deploy CSS DWH Project to Azure SQL'
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+
+            - task: UseDotNet@2
+              displayName: 'Setup .NET SDK'
+              inputs:
+                packageType: 'sdk'
+                version: '8.0.x'
+
+            - task: AzureCLI@2
+              displayName: 'Build and deploy DWH DACPAC'
+              inputs:
+                azureSubscription: '$(AZURE_SERVICE_CONNECTION)'
+                scriptType: 'pscore'
+                scriptLocation: 'scriptPath'
+                scriptPath: 'data_platform/ops/deploy-dwh.ps1'
+                arguments: '-SqlServerFqdn "$(SQL_SERVER_FQDN)" -SqlDatabase "$(SQL_DATABASE)"'

@@ -1,0 +1,198 @@
+DEFINE
+    VAR __DateFilter =
+        FILTER (
+            ALL ( '41 - Document Date'[Date] ),
+            '41 - Document Date'[Date] >= DATE ( 2025, 1, 1 )
+                && '41 - Document Date'[Date] <= DATE ( 2025, 12, 31 )
+        )
+
+    VAR __Rows =
+        FILTER (
+            SUMMARIZECOLUMNS (
+                '44 - Employee'[Employee Key],
+                '44 - Employee'[Employee Name],
+                __DateFilter,
+                "P1", [55 - P1],
+                "TotalValue_Standard", [Sales Value],
+                "TotalValue_ERP", [55 - Revenue],
+                "Sundry_Standard", [Sales Value Sundry],
+                "Sundry_ERP", [Till Net Sales],
+                "NonCollections_Visible", [55 - Non Collections],
+                "NonCollections_Row", [55 - Order Revenue (Non Collections)],
+                "Collections_Visible", [55 - Collections],
+                "Collections_Row", [55 - Order Revenue (Collections)],
+                "CollectionsMade_Visible", [55 - Collections Made],
+                "CollectionsMade_Row", [55 - Order Revenue]
+            ),
+            [P1] = 1
+        )
+
+    VAR __VisibleEmployees =
+        SELECTCOLUMNS (
+            __Rows,
+            "Employee Key", '44 - Employee'[Employee Key]
+        )
+
+EVALUATE
+    SELECTCOLUMNS (
+        __Rows,
+        "Employee Name", '44 - Employee'[Employee Name],
+        "55 - P1", [P1],
+        "Total Value - Standard", [TotalValue_Standard],
+        "Total Value - ERP", [TotalValue_ERP],
+        "Total Value Delta", [TotalValue_ERP] - [TotalValue_Standard],
+        "Sundry - Standard", [Sundry_Standard],
+        "Sundry - ERP", [Sundry_ERP],
+        "Sundry Delta", [Sundry_ERP] - [Sundry_Standard],
+        "Non Collections - Visible", [NonCollections_Visible],
+        "Non Collections - Row", [NonCollections_Row],
+        "Non Collections Delta", [NonCollections_Visible] - [NonCollections_Row],
+        "Collections - Visible", [Collections_Visible],
+        "Collections - Row", [Collections_Row],
+        "Collections Delta", [Collections_Visible] - [Collections_Row],
+        "Collections Made - Visible", [CollectionsMade_Visible],
+        "Collections Made - Row", [CollectionsMade_Row],
+        "Collections Made Delta", [CollectionsMade_Visible] - [CollectionsMade_Row]
+    )
+ORDER BY
+    [Employee Name]
+
+EVALUATE
+    ROW (
+        "View", "Sum of visible rows",
+        "Total Value - Standard", SUMX ( __Rows, [TotalValue_Standard] ),
+        "Total Value - ERP", SUMX ( __Rows, [TotalValue_ERP] ),
+        "Total Value Delta", SUMX ( __Rows, [TotalValue_ERP] - [TotalValue_Standard] ),
+        "Sundry - Standard", SUMX ( __Rows, [Sundry_Standard] ),
+        "Sundry - ERP", SUMX ( __Rows, [Sundry_ERP] ),
+        "Sundry Delta", SUMX ( __Rows, [Sundry_ERP] - [Sundry_Standard] ),
+        "Non Collections - Visible", SUMX ( __Rows, [NonCollections_Visible] ),
+        "Non Collections - Row", SUMX ( __Rows, [NonCollections_Row] ),
+        "Non Collections Delta", SUMX ( __Rows, [NonCollections_Visible] - [NonCollections_Row] ),
+        "Collections - Visible", SUMX ( __Rows, [Collections_Visible] ),
+        "Collections - Row", SUMX ( __Rows, [Collections_Row] ),
+        "Collections Delta", SUMX ( __Rows, [Collections_Visible] - [Collections_Row] ),
+        "Collections Made - Visible", SUMX ( __Rows, [CollectionsMade_Visible] ),
+        "Collections Made - Row", SUMX ( __Rows, [CollectionsMade_Row] ),
+        "Collections Made Delta", SUMX ( __Rows, [CollectionsMade_Visible] - [CollectionsMade_Row] )
+    )
+
+EVALUATE
+    ROW (
+        "View", "Grand total over visible employees",
+        "Total Value - Standard",
+            CALCULATE (
+                [Sales Value],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Total Value - ERP",
+            CALCULATE (
+                [55 - Revenue],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Total Value Delta",
+            CALCULATE (
+                [55 - Revenue],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+            - CALCULATE (
+                [Sales Value],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Sundry - Standard",
+            CALCULATE (
+                [Sales Value Sundry],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Sundry - ERP",
+            CALCULATE (
+                [Till Net Sales],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Sundry Delta",
+            CALCULATE (
+                [Till Net Sales],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+            - CALCULATE (
+                [Sales Value Sundry],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Non Collections - Visible",
+            CALCULATE (
+                [55 - Non Collections],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Non Collections - Row",
+            CALCULATE (
+                [55 - Order Revenue (Non Collections)],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Non Collections Delta",
+            CALCULATE (
+                [55 - Non Collections],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+            - CALCULATE (
+                [55 - Order Revenue (Non Collections)],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections - Visible",
+            CALCULATE (
+                [55 - Collections],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections - Row",
+            CALCULATE (
+                [55 - Order Revenue (Collections)],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections Delta",
+            CALCULATE (
+                [55 - Collections],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+            - CALCULATE (
+                [55 - Order Revenue (Collections)],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections Made - Visible",
+            CALCULATE (
+                [55 - Collections Made],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections Made - Row",
+            CALCULATE (
+                [55 - Order Revenue],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            ),
+        "Collections Made Delta",
+            CALCULATE (
+                [55 - Collections Made],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+            - CALCULATE (
+                [55 - Order Revenue],
+                __DateFilter,
+                TREATAS ( __VisibleEmployees, '44 - Employee'[Employee Key] )
+            )
+    )

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "53341aea983a42b7bc31",
+  "displayName": "Retail In-Store",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "a9d2756afb753f3aa934",
+      "target": "134a5f40781084927496",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9d42d9fed9af9e096c61",
+      "target": "a9d2756afb753f3aa934",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9d42d9fed9af9e096c61",
+      "target": "134a5f40781084927496",
+      "type": "NoFilter"
+    },
+    {
+      "source": "653e9b6bc7db2e83c21d",
+      "target": "134a5f40781084927496",
+      "type": "NoFilter"
+    },
+    {
+      "source": "653e9b6bc7db2e83c21d",
+      "target": "a9d2756afb753f3aa934",
+      "type": "DataFilter"
+    },
+    {
+      "source": "653e9b6bc7db2e83c21d",
+      "target": "be267b0545df00b549c6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "be267b0545df00b549c6",
+      "target": "1340bddf425a82ef5f49",
+      "type": "DataFilter"
+    },
+    {
+      "source": "134a5f40781084927496",
+      "target": "87534c888a14e031f64c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "be267b0545df00b549c6",
+      "target": "134a5f40781084927496",
+      "type": "NoFilter"
+    },
+    {
+      "source": "134a5f40781084927496",
+      "target": "a9d2756afb753f3aa934",
+      "type": "DataFilter"
+    },
+    {
+      "source": "be267b0545df00b549c6",
+      "target": "a9d2756afb753f3aa934",
+      "type": "DataFilter"
+    }
+  ]
+}

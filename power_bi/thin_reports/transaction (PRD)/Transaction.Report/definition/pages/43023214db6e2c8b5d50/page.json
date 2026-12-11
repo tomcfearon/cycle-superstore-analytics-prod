@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "43023214db6e2c8b5d50",
+  "displayName": "Service Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "e4e60a700204090094c0",
+      "target": "92d1b01de250a8d01588",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - data_platform/adf/*
+      - data_platform/ops/deploy-adf.ps1
+      - .azure-pipelines/deploy-adf-prod.yml
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: adf-prod-secrets
+  - name: FACTORY
+    value: 'df-css-ana-prd-neu'
+  - name: RG
+    value: 'rg-css-analytics-prd'
+  - name: AZURE_SERVICE_CONNECTION
+    value: 'Azure-Prod'
+
+jobs:
+  - job: DeployADF
+    displayName: 'Deploy Data Factory to Prod'
+    steps:
+      - task: AzureCLI@2
+        displayName: 'Run ADF Prod deployment script'
+        inputs:
+          azureSubscription: '$(AZURE_SERVICE_CONNECTION)'
+          scriptType: 'pscore'
+          scriptLocation: 'scriptPath'
+          scriptPath: 'data_platform/ops/deploy-adf.ps1'
+          arguments: '-FactoryName "$(FACTORY)" -ResourceGroup "$(RG)"'
+        env:
+          PBI_WORKSPACE_ID: $(PBI_PROD_WORKSPACE_ID)
+          PBI_DATASET_ID: $(PBI_PROD_DATASET_ID)
+          STORE_SQL_PC_PASSWORD: $(STORE_SQL_PC_PASSWORD)
+          WEB_SQL_PASSWORD: $(WEB_SQL_PASSWORD)
+          GOOGLE_BIGQUERY_KEY: $(GOOGLE_BIGQUERY_KEY)

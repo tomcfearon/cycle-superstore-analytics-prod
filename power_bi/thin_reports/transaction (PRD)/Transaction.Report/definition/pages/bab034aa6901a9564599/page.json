@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "bab034aa6901a9564599",
+  "displayName": "Trade Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c82c9c7b1e9a9478201a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "43 - Customer"
+              }
+            },
+            "Property": "Retail/Trade"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "4",
+              "Entity": "43 - Customer",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "4"
+                          }
+                        },
+                        "Property": "Retail/Trade"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Trade'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "aa17421c2e697c36e020",
+      "target": "8c9cebb5d1c76438a093",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9df0b4e4c7dbba15a100",
+      "target": "8c9cebb5d1c76438a093",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9df0b4e4c7dbba15a100",
+      "target": "4d4cfbea08a262aa75a5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b37d2ff025112aa25db0",
+      "target": "4d4cfbea08a262aa75a5",
+      "type": "DataFilter"
+    }
+  ]
+}

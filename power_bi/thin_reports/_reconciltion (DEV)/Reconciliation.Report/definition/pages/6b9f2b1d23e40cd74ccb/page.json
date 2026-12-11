@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6b9f2b1d23e40cd74ccb",
+  "displayName": "Engineer Performance",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0d804ee4a036c0b8b503",
+  "displayName": "Used Bikes",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "b75303056079589d17a3",
+      "target": "45bebe8b967ed14bace5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6bf9a115c3bc24ca2aa",
+      "target": "b75303056079589d17a3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b6bf9a115c3bc24ca2aa",
+      "target": "45bebe8b967ed14bace5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6c5bde31231704538697",
+      "target": "45bebe8b967ed14bace5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6c5bde31231704538697",
+      "target": "b75303056079589d17a3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6c5bde31231704538697",
+      "target": "8e617492808781514d82",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8e617492808781514d82",
+      "target": "f316c64fb200ec54540b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45bebe8b967ed14bace5",
+      "target": "e7e9adf0ec5b4e28eb60",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8e617492808781514d82",
+      "target": "45bebe8b967ed14bace5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45bebe8b967ed14bace5",
+      "target": "b75303056079589d17a3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8e617492808781514d82",
+      "target": "b75303056079589d17a3",
+      "type": "DataFilter"
+    }
+  ]
+}

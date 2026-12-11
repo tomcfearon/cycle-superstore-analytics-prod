@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "9d42d9fed9af9e096c61",
+  "position": {
+    "x": 20.189274447949529,
+    "y": 60.567823343848588,
+    "z": 8000,
+    "height": 308.22292323869613,
+    "width": 266.49842271293375,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "42 - Product"
+                    }
+                  },
+                  "Property": "Subcategory Type"
+                }
+              },
+              "queryRef": "42 - Product.Subcategory Type",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Retail In-Store Gross Profit YTD CY"
+                }
+              },
+              "queryRef": "00 - Measures.Retail In-Store Gross Profit YTD CY",
+              "nativeQueryRef": " Gross Profit ",
+              "displayName": " Gross Profit "
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "00 - Measures"
+                  }
+                },
+                "Property": "Retail In-Store Gross Profit YTD CY"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.69257851568564D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "42 - Product.Subcategory Type"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99.38380746047824D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "00 - Measures.Retail In-Store Gross Profit YTD CY"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

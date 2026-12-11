@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b6bf9a115c3bc24ca2aa",
+  "position": {
+    "x": 20.110905730129389,
+    "y": 60.332717190388166,
+    "z": 8000,
+    "height": 308.76155268022183,
+    "width": 242.51386321626617,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "04 - Used Bikes"
+                    }
+                  },
+                  "Property": "Used Bike Category"
+                }
+              },
+              "queryRef": "04 - Used Bikes.Used Bike Category",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "00 - Measures"
+                    }
+                  },
+                  "Property": "Used Bikes Gross Profit YTD CY"
+                }
+              },
+              "queryRef": "00 - Measures.Used Bikes Gross Profit YTD CY",
+              "nativeQueryRef": "Gross Profit",
+              "displayName": "Gross Profit"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "109.98706157107199D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "04 - Used Bikes.Used Bike Category"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

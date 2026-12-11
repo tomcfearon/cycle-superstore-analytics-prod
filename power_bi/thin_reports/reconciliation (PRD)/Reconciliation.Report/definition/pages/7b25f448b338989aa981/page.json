@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "7b25f448b338989aa981",
+  "displayName": "Stock - Makes",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "690ac921f37337a05032",
+      "target": "70e0a4aca0d9ed6c0d0b",
+      "type": "DataFilter"
+    }
+  ]
+}

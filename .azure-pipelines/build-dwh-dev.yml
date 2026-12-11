@@ -1,0 +1,28 @@
+trigger:
+  branches:
+    include:
+      - '*'
+    exclude:
+      - main # Runs on every branch EXCEPT main
+  paths:
+    include:
+      - css-dwh-project/*
+      - .azure-pipelines/build-dwh-dev.yml
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+  - job: Build
+    displayName: 'Build CSS DWH Project on Dev'
+    steps:
+      - task: UseDotNet@2
+        displayName: 'Setup .NET SDK'
+        inputs:
+          packageType: 'sdk'
+          version: '8.0.x'
+
+      - pwsh: dotnet build "css-dwh-project/css-dwh-project.sqlproj" -c Release
+        displayName: 'Build SQL project'
