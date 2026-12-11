@@ -1,9 +1,9 @@
 # Cycle Superstore Analytics Platform
 
-[![Build CSS DWH Project on Dev](https://github.com/cyclesuperstore/cycle-superstore-analytics/actions/workflows/build-dwh-dev.yml/badge.svg)](https://github.com/cyclesuperstore/cycle-superstore-analytics/actions/workflows/build-dwh-dev.yml)
-[![Deploy CSS DWH Project to Azure SQL](https://github.com/cyclesuperstore/cycle-superstore-analytics/actions/workflows/deploy-dwh-prod.yml/badge.svg)](https://github.com/cyclesuperstore/cycle-superstore-analytics/actions/workflows/deploy-dwh-prod.yml)
+![Azure Pipelines](https://img.shields.io/badge/CI%2FCD-Azure%20Pipelines-0078D7?logo=azuredevops&logoColor=white)
 ![SQL Project SDK](https://img.shields.io/badge/Microsoft.Build.Sql-2.2.0-blue)
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
+![PowerShell](https://img.shields.io/badge/PowerShell-7+-5391FE?logo=powershell&logoColor=white)
 
 Enterprise analytics engineering platform for Cycle Superstore — a governed, layered Azure SQL data warehouse orchestrated by Azure Data Factory and served through a Power BI PBIP semantic layer.
 
