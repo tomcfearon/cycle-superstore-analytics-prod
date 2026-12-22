@@ -106,7 +106,7 @@ flowchart LR
 - Calculated columns live in the warehouse, not in DAX, so every consumer sees the same values.
 - Friendly business names are kept in the model; the warehouse stays `snake_case`.
 - Measures are organised by display folder: shared business measures in folders `01`–`10`, and measures specific to one report in folders `51` and up.
-- Reports are thin reports that live-connect to this model and are published separately, so they aren't part of this repository. Screenshots are on the [portfolio](https://fearondata.com).
+- Reports are thin reports that live-connect to this model and are published separately, so they aren't part of this repository. Examples are on the [portfolio](https://fearondata.com).
 
 ---
 
