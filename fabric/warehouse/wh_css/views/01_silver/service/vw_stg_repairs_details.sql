@@ -1,0 +1,45 @@
+CREATE VIEW -- OR ALTER
+[stg].[repairs_details]
+AS
+SELECT rd.FaultNo AS fault_no,
+       rd.StockCode AS stock_code,
+       rd.[Description] AS [description],
+       rd.Qty AS quantity,
+       rd.CostPrice AS cost_price,
+       rd.SellPrice AS sell_price,
+       rd.GroupSeqNo AS group_seq_no,
+       rd.SiteNo AS site_no,
+       rd.StockLocation AS stock_location,
+       rd.Credited AS credited,
+       rd.CreditNo AS credit_no,
+       rd.Broken AS broken,
+       rd.Reason AS reason,
+       rd.ItemType AS item_type,
+       rd.RequestID AS request_id,
+       rd.DiscountApprovedBy AS discount_approved_by,
+       rd.MultiBuyDiscount AS multi_buy_discount,
+       rd.StockPrice AS stock_price,
+       rd.TaxCode AS tax_code
+FROM   ( -- lh_bronze is case-sensitive: text columns converted to the warehouse's case-insensitive collation
+    SELECT [FaultNo] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [FaultNo],
+    CAST(REPLACE([StockCode], NCHAR(173), '') AS VARCHAR (50)) COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [StockCode], -- soft hyphens (pasted from Giant's catalogue) stripped: the warehouse collation ignores them, so codes would collide
+    [Description] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Description],
+    [Qty],
+    [CostPrice],
+    [SellPrice],
+    [GroupSeqNo],
+    [SiteNo],
+    [StockLocation] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [StockLocation],
+    [Credited],
+    [CreditNo] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [CreditNo],
+    [Broken],
+    [Reason] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Reason],
+    [ItemType],
+    [RequestID],
+    [DiscountApprovedBy],
+    [MultiBuyDiscount],
+    [StockPrice],
+    [TaxCode],
+    [QtyTaken],
+    [row_modified_datetime]
+    FROM [lh_bronze].[raw_ccdata].[RepairsDetails]) AS rd;

@@ -1,0 +1,330 @@
+table '01 - Order Invoices'
+	lineageTag: 76dcf26b-0b7b-4c0b-9a84-c9a5b0587ea9
+	sourceLineageTag: [marts].[fct_order_invoices]
+
+	measure 'Order Invoices Amount' =
+			
+			SUMX ( '01 - Order Invoices', [Price] )
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		displayFolder: _Direct Measures
+		lineageTag: e2f999ee-3e63-4a73-9f26-0b31671ac418
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Invoices COGS' =
+			
+			SUMX ( '01 - Order Invoices', [Cost] )
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		displayFolder: _Direct Measures
+		lineageTag: 4ca117fc-c5e8-45b2-8c46-2822fec4af07
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Invoices Customer Count' =
+			
+			DISTINCTCOUNT ( '01 - Order Invoices'[Customer Code] )
+		formatString: #,0
+		displayFolder: _Direct Measures
+		lineageTag: 521cd8f0-3817-4c38-b3ff-7e59d3758513
+
+	measure 'Order Invoices Gross Profit' =
+			
+			SUMX ( '01 - Order Invoices', [Price] - [VAT Amount] - [Cost] )
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		displayFolder: _Direct Measures
+		lineageTag: 84f122ce-31e1-44ef-ae35-56381ff6da84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Invoices Note Count' =
+			
+			DISTINCTCOUNT ( '01 - Order Invoices'[Transaction Key] )
+		formatString: #,0
+		displayFolder: _Direct Measures
+		lineageTag: e094f967-8ad7-4603-b8fe-a1841a468dc3
+
+	measure 'Order Invoices Units Invoiced' =
+			
+			SUMX ( '01 - Order Invoices', [Quantity] )
+		formatString: 0
+		displayFolder: _Direct Measures
+		lineageTag: 87eac7a3-0197-41a7-b69d-07ac6330b0f9
+
+	measure 'Order Invoices Amount (Excl. VAT)' =
+			
+			SUMX ( '01 - Order Invoices', [Price] - [VAT Amount] )
+		displayFolder: _Direct Measures
+		lineageTag: 30e744a9-0ef1-4d27-b4cd-c4c9e94d2f55
+
+	measure 'Order Invoices Discount Amount' =
+			
+			SUMX ( '01 - Order Invoices', [Price Before Discount] - [Price] )
+		formatString: "€"\ #,0;-"€"\ #,0;"€"\ #,0
+		displayFolder: _Direct Measures
+		lineageTag: 5da65dbb-2341-4ce8-8001-78912f5484c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoice Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: dbdd1d7e-a23e-48c7-9e0c-1b8f75134b64
+		sourceLineageTag: invoice_date
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Code'
+		dataType: string
+		isHidden
+		lineageTag: 95cea3b4-d8e0-4055-b016-ced5a40284f2
+		sourceLineageTag: customer_code
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 205caf63-0611-4f9f-b940-edcb78cbb9ed
+		sourceLineageTag: employee_key
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Creditor Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 35767376-c5dd-4ef4-ad31-ceff9b54cb4d
+		sourceLineageTag: creditor_key
+		summarizeBy: count
+		sourceColumn: creditor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		lineageTag: 28509097-fabb-4b7d-a721-bf02ee723832
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d9c41b5-52ef-4cba-80c3-0a3e29a96551
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: decimal
+		formatString: Currency
+		lineageTag: 3fdc3711-f796-421b-88c6-c8f18332b03e
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: decimal
+		formatString: Currency
+		lineageTag: a308ad22-9cfb-4230-986b-44af4d57904e
+		sourceLineageTag: cost
+		summarizeBy: sum
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price Before Discount'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: 10d49ddc-253c-4105-819f-8ddf25aafe37
+		sourceLineageTag: price_before_discount
+		summarizeBy: sum
+		sourceColumn: price_before_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Approver Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: d9677377-3881-4530-91cf-724049c093dd
+		sourceLineageTag: approver_key
+		summarizeBy: count
+		sourceColumn: approver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 2ce86580-6e02-4143-9333-d18c699316e1
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order Time'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 27a41fc5-fdaf-4080-841a-1f24ed72cf6d
+		sourceLineageTag: order_time
+		summarizeBy: none
+		sourceColumn: order_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Invoice Connection Number'
+		dataType: string
+		lineageTag: 20976532-c9e2-488c-96eb-2dcc8951008b
+		sourceLineageTag: invoice_connection_number
+		summarizeBy: none
+		sourceColumn: invoice_connection_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 830e2968-3769-4ee9-aa49-f4834232618b
+		sourceLineageTag: line_sequence_number
+		summarizeBy: sum
+		sourceColumn: line_sequence_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 1fcfee86-de52-456a-a287-c900f736ef86
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified Datetime'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9ccbd28b-6b86-4f80-8a04-b1daebad8d54
+		sourceLineageTag: row_modified_datetime
+		summarizeBy: none
+		sourceColumn: row_modified_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Dispatched'
+		dataType: int64
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c17e8dd2-3f29-423b-8dca-9e4ad0345e55
+		sourceLineageTag: is_dispatched
+		summarizeBy: none
+		sourceColumn: is_dispatched
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Used Bike Invoice'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 79611947-d063-4889-9e6f-81f6ca6065d4
+		sourceLineageTag: is_used_bike_invoice
+		summarizeBy: none
+		sourceColumn: is_used_bike_invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Channel'
+		dataType: string
+		isHidden
+		lineageTag: f6500d58-704f-4b36-83f9-a7d655e8323b
+		sourceLineageTag: order_channel
+		summarizeBy: none
+		sourceColumn: order_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Collection Employee Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a2a374e-5bf2-4b08-9095-8f75e0d6000b
+		sourceLineageTag: collection_employee_key
+		summarizeBy: count
+		sourceColumn: collection_employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT Amount'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: e4e94802-1035-4b96-b0ca-65821bf112f5
+		sourceLineageTag: vat_amount
+		summarizeBy: sum
+		sourceColumn: vat_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Web Order ID'
+		dataType: int64
+		lineageTag: 32af16b3-65d3-4d1d-91fc-207923c5c14a
+		sourceLineageTag: web_order_id
+		summarizeBy: none
+		sourceColumn: web_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Credited'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c4cb9474-f56b-41cf-a047-1f9b6f90272b
+		sourceLineageTag: is_credited
+		summarizeBy: none
+		sourceColumn: is_credited
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Key'
+		dataType: string
+		lineageTag: 1a001111-1111-4111-8111-111111111101
+		sourceLineageTag: transaction_key
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: transaction_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '01 - Order Invoices' = entity
+		mode: directLake
+		source
+			entityName: fct_order_invoices
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

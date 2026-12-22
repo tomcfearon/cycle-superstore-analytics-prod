@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_snapshot_prices"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aae89334-8147-4368-8a2f-9260d1e7be76"
+  }
+}

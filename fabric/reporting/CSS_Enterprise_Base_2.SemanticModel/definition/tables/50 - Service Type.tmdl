@@ -1,0 +1,43 @@
+table '50 - Service Type'
+	lineageTag: 9b5d88e0-3cad-422d-a769-168e35fb22a3
+	sourceLineageTag: [marts].[dim_service_type]
+
+	column 'Service Type Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b992f4e-e98e-49d2-851a-8074ca663f00
+		sourceLineageTag: service_type_key
+		summarizeBy: none
+		sourceColumn: service_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service Category'
+		dataType: string
+		lineageTag: 711d844f-ccf6-4d5f-931c-425276977b95
+		sourceLineageTag: service_category
+		summarizeBy: none
+		sortByColumn: 'Sort Order'
+		sourceColumn: service_category
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c8a2615-20ae-43ed-bf0e-89890ea263b1
+		sourceLineageTag: sort_order
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '50 - Service Type' = entity
+		mode: directLake
+		source
+			entityName: dim_service_type
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

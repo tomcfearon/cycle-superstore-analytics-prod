@@ -1,0 +1,10 @@
+/// Reads CSS-Data-Dev wh_css. The address must be a literal: Direct Lake cannot resolve a parameter here. In Prod the release
+/// (data_platform/ops/rebind-direct-lake-model.ps1) swaps it for CSS-Data-Prod wh_css after every deploy.
+expression 'DirectLake - wh_css' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/39001399-bb09-4657-ba28-694c1c55a72e/b12974f4-a763-42fd-a40b-3403b833992c", [HierarchicalNavigation = true])
+		in
+		    Source
+	lineageTag: 27199dfb-b627-438e-8e94-1942c6633204
+
+	annotation PBI_IncludeFutureArtifacts = False

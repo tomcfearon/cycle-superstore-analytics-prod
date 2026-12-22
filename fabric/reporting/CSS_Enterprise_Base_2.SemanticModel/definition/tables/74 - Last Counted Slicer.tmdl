@@ -1,0 +1,34 @@
+table '74 - Last Counted Slicer'
+	lineageTag: 307984ef-b734-4063-884a-84a8f87ecbb1
+
+	column Date
+		formatString: General Date
+		lineageTag: e1c6f3f2-738d-4a72-93ea-a4f8c2dc7dae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '74 - Last Counted Slicer' = calculated
+		mode: import
+		source = ```
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        FILTER(
+				            ADDCOLUMNS(
+				                VALUES( '42 - Product'[Stock Code] ),
+				                "@LastCounted", 
+				                    CALCULATE(MAX('20 - Product Counts'[Date Counted])),
+				                "@SOH", [Stock On Hand]
+				            ),
+				            NOT ISBLANK( [@LastCounted] ) && [@SOH] > 0
+				        ),
+				        "Date", [@LastCounted]
+				    )
+				)
+				```
+
+	annotation PBI_Id = 39babf4287c2495182da62d80e02cb8e
+

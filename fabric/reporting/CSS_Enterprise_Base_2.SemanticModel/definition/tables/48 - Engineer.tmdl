@@ -1,0 +1,90 @@
+table '48 - Engineer'
+	lineageTag: c0a00e75-001d-4477-b99b-8924fd68c46b
+	sourceLineageTag: [marts].[dim_engineer]
+
+	column 'Engineer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 83dc6b51-7c4e-4315-b9c3-d7f3eb76c28c
+		sourceLineageTag: employee_key
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: 6de18eb8-e08a-4115-9e7c-1b01256cfcac
+		sourceLineageTag: customer_code
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Engineer Name'
+		dataType: string
+		lineageTag: b1857868-9e92-4b0a-a6b2-2a0d2b20e49b
+		sourceLineageTag: employee_name
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Active'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 11c99c0c-b8ca-4b9b-85d5-3175a02c76ae
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b05bcd5-70b7-4545-a0e1-10b4cfec2cb2
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Engineer Reference Number'
+		dataType: string
+		lineageTag: 45f78e17-2d59-44cc-904b-3d9cc0ffa1bc
+		sourceLineageTag: employee_reference_number
+		summarizeBy: none
+		sourceColumn: employee_reference_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bonus
+		dataType: double
+		lineageTag: 6a9cf626-576f-49f4-b4e4-a310ffb0f3fb
+		sourceLineageTag: bonus
+		summarizeBy: sum
+		sourceColumn: bonus
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Main Position'
+		dataType: string
+		lineageTag: 29da8274-b76d-4dcb-b411-bcbca4408b3f
+		sourceLineageTag: main_position
+		summarizeBy: none
+		sourceColumn: main_position
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '48 - Engineer' = entity
+		mode: directLake
+		source
+			entityName: dim_engineer
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

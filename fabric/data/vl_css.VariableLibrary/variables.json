@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "wh_workspace_id",
+      "note": "",
+      "type": "String",
+      "value": "39001399-bb09-4657-ba28-694c1c55a72e"
+    },
+    {
+      "name": "wh_artifact_id",
+      "note": "",
+      "type": "String",
+      "value": "b12974f4-a763-42fd-a40b-3403b833992c"
+    },
+    {
+      "name": "wh_endpoint",
+      "note": "",
+      "type": "String",
+      "value": "<dev-sql-endpoint>.datawarehouse.fabric.microsoft.com"
+    }
+  ]
+}

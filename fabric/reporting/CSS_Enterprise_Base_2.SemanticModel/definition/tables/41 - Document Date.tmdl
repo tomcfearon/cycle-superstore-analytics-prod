@@ -1,0 +1,380 @@
+table '41 - Document Date'
+	lineageTag: 9002138a-6b67-499e-b7d9-c59608339296
+	sourceLineageTag: [marts].[dim_date]
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a39f7ba4-da0e-44c9-bd48-b03bfa139b4f
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a5607852-d5c4-4889-a345-928f308f847f
+		sourceLineageTag: date_number
+		summarizeBy: sum
+		sourceColumn: date_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a46f157-c2fc-4ddd-8519-2e5b70578e6f
+		sourceLineageTag: year
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0daeffe9-03a6-4125-ade5-dd72fb45d7eb
+		sourceLineageTag: quarter_number
+		summarizeBy: sum
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: f7e5cba1-1742-4011-8905-c92710ba1b43
+		sourceLineageTag: quarter
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 503a30b2-bc33-4ae6-a6d8-6af04b6c8b9f
+		sourceLineageTag: day_of_quarter_number
+		summarizeBy: sum
+		sourceColumn: day_of_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: bdadf89f-a881-4d9c-b5ee-6403ddb4caa3
+		sourceLineageTag: year_quarter_number
+		summarizeBy: sum
+		sourceColumn: year_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter'
+		dataType: string
+		lineageTag: 294762ef-23c6-4f53-86d1-0b60218023f0
+		sourceLineageTag: year_quarter
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1649823a-c381-415c-a706-87e8230a87ce
+		sourceLineageTag: week_number
+		summarizeBy: sum
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: c7c1683d-8e46-4f2f-901f-2e844278605a
+		sourceLineageTag: week
+		summarizeBy: none
+		sortByColumn: 'Week Number'
+		sourceColumn: week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8000d6dc-4231-44e3-80dc-58a0b17f74fa
+		sourceLineageTag: year_week_number
+		summarizeBy: sum
+		sourceColumn: year_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Week'
+		dataType: string
+		lineageTag: 1e7059ec-c678-4a36-be6e-b054de3ee827
+		sourceLineageTag: year_week
+		summarizeBy: none
+		sourceColumn: year_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb8fa3d4-ca46-41e8-869f-938f9b2b1117
+		sourceLineageTag: month_number
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 1049cc12-e102-44c3-a295-ef655ae0622b
+		sourceLineageTag: month
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+		sourceColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4491e63f-cf19-4998-a216-68e9d2213c21
+		sourceLineageTag: day_of_month_number
+		summarizeBy: sum
+		sourceColumn: day_of_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: bb5cef2f-aeaa-45a3-875d-d70c5f707977
+		sourceLineageTag: year_month_number
+		summarizeBy: sum
+		sourceColumn: year_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 07deeb60-1111-4187-bfec-ac26c6338390
+		sourceLineageTag: year_month
+		summarizeBy: none
+		sortByColumn: 'Year Month Number'
+		sourceColumn: year_month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2583fabd-2f91-481c-82c5-9fb3bc128af4
+		sourceLineageTag: start_of_month
+		summarizeBy: none
+		sourceColumn: start_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End of Month'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 122770b0-1ad4-489b-b1f4-ded745f77484
+		sourceLineageTag: end_of_month
+		summarizeBy: none
+		sourceColumn: end_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month In Quarter Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f86199e5-43ea-44a4-b850-23b11224d06e
+		sourceLineageTag: month_in_quarter_number
+		summarizeBy: sum
+		sourceColumn: month_in_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: c835356b-c100-4c03-babe-cfef1abef2d3
+		sourceLineageTag: day_of_week_number
+		summarizeBy: sum
+		sourceColumn: day_of_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Year Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f757105c-d74f-4328-9e8d-97886b5891db
+		sourceLineageTag: day_of_year_number
+		summarizeBy: sum
+		sourceColumn: day_of_year_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: 0551561e-b215-4b81-978d-8ed639574a36
+		sourceLineageTag: day_of_week
+		summarizeBy: none
+		sortByColumn: 'Day Of Week Number'
+		sourceColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: bb4961e6-d6d8-446d-9229-edf3d9b9159d
+		sourceLineageTag: weekday_number
+		summarizeBy: sum
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Working Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ce6f9ad5-af58-4210-af67-56218b87a3d1
+		sourceLineageTag: is_working_day
+		summarizeBy: none
+		sourceColumn: is_working_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Irish Seasons'
+		dataType: string
+		lineageTag: 2c08d9a7-9bfb-40e8-b794-6636add286cc
+		sourceLineageTag: irish_seasons
+		summarizeBy: none
+		sourceColumn: irish_seasons
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed Day'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2da5807f-e07f-443f-af30-727319efd3dd
+		sourceLineageTag: is_completed_day
+		summarizeBy: none
+		sourceColumn: is_completed_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed Week'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 80cf70f8-5469-488e-b9bf-3f7f92880a70
+		sourceLineageTag: is_completed_week
+		summarizeBy: none
+		sourceColumn: is_completed_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed Month'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ddc5c236-e59e-44ca-9ae8-801df14eca2b
+		sourceLineageTag: is_completed_month
+		summarizeBy: none
+		sourceColumn: is_completed_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed Quarter'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 51d720fa-536e-47ff-9ccf-8ccfb13f9b1a
+		sourceLineageTag: is_completed_quarter
+		summarizeBy: none
+		sourceColumn: is_completed_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed Year'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 27177846-091d-48dd-94a0-272ecc47e9f3
+		sourceLineageTag: is_completed_year
+		summarizeBy: none
+		sourceColumn: is_completed_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Current Week'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5849ce02-dc3d-4563-84d9-d76b458ebba8
+		sourceLineageTag: is_current_week
+		summarizeBy: none
+		sourceColumn: is_current_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Week'
+		dataType: string
+		lineageTag: 7b727331-b098-4c16-a5c8-01f538b94821
+		sourceLineageTag: current_week
+		summarizeBy: none
+		sourceColumn: current_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Last 12 Completed Months'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5295ba42-91d2-4d08-8f35-a1917ebd24c4
+		sourceLineageTag: is_last_12_completed_months
+		summarizeBy: none
+		sourceColumn: is_last_12_completed_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Last 12 Completed Months 30Day Delay'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de7193ae-e1d5-44bb-b915-41252856ee53
+		sourceLineageTag: is_last_12_completed_months_30_day_delay
+		summarizeBy: none
+		sourceColumn: is_last_12_completed_months_30_day_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Current Year'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 826e74f7-0202-46bc-baa7-acaa51c6d9cc
+		sourceLineageTag: is_current_year
+		summarizeBy: none
+		sourceColumn: is_current_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '41 - Document Date' = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

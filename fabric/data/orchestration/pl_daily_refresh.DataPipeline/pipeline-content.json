@@ -1,0 +1,49 @@
+{
+  "properties": {
+    "description": "Daily: ERP into bronze, then int and marts. Replaces ADF \"Daily Warehouse Refresh\" (trigger Daily 18-15).",
+    "activities": [
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "4ccfc7cf-ccb2-b33d-4f0b-f68b56097e66",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "run_pl_ingest_erp",
+        "dependsOn": []
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "84379d5c-7e89-4d21-82bb-3cad5be13f1f",
+            "type": "PipelineReference"
+          },
+          "parameters": {
+            "force_full_load": false
+          },
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "run_pl_load_marts",
+        "dependsOn": [
+          {
+            "activity": "run_pl_ingest_erp",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {}
+  }
+}

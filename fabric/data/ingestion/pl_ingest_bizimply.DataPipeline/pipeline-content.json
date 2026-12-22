@@ -1,0 +1,415 @@
+{
+  "properties": {
+    "description": "Loads Bizimply timecard CSVs (landed in Blob staging/bizimply by the Logic App) into lh_bronze.raw_payroll.bizimply_timecards. Replaces ADF \"Bizimply Payroll\". backfill_all_files: true = every file, otherwise files modified in the last 10 days.",
+    "activities": [
+      {
+        "type": "GetMetadata",
+        "typeProperties": {
+          "datasetSettings": {
+            "type": "DelimitedText",
+            "typeProperties": {
+              "location": {
+                "type": "AzureBlobStorageLocation",
+                "container": "staging",
+                "folderPath": "bizimply"
+              },
+              "columnDelimiter": ",",
+              "quoteChar": "\"",
+              "escapeChar": "\"",
+              "firstRowAsHeader": false
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "9dd59a6b-72ec-4be0-8ab4-b17f9cf2e3e2"
+            },
+            "annotations": []
+          },
+          "fieldList": [
+            "childItems"
+          ],
+          "storeSettings": {
+            "type": "AzureBlobStorageReadSettings",
+            "recursive": true,
+            "enablePartitionDiscovery": false,
+            "modifiedDatetimeStart": {
+              "value": "@if(pipeline().parameters.backfill_all_files, '2000-01-01T00:00:00Z', formatDateTime(addDays(utcnow(), -10), 'yyyy-MM-ddTHH:mm:ssZ'))",
+              "type": "Expression"
+            }
+          },
+          "formatSettings": {
+            "type": "DelimitedTextReadSettings"
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "get_file_list",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@activity('get_file_list').output.childItems",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "DelimitedTextSource",
+                  "formatSettings": {
+                    "type": "DelimitedTextReadSettings",
+                    "skipLineCount": 1
+                  },
+                  "additionalColumns": [
+                    {
+                      "name": "ingested_time",
+                      "value": {
+                        "value": "@substring(item().name, 12, 10)",
+                        "type": "Expression"
+                      }
+                    }
+                  ],
+                  "storeSettings": {
+                    "type": "AzureBlobStorageReadSettings",
+                    "recursive": false,
+                    "wildcardFileName": {
+                      "value": "@item().name",
+                      "type": "Expression"
+                    },
+                    "enablePartitionDiscovery": false
+                  },
+                  "datasetSettings": {
+                    "type": "DelimitedText",
+                    "typeProperties": {
+                      "location": {
+                        "type": "AzureBlobStorageLocation",
+                        "container": "staging",
+                        "folderPath": "bizimply"
+                      },
+                      "columnDelimiter": ",",
+                      "quoteChar": "\"",
+                      "escapeChar": "\"",
+                      "firstRowAsHeader": false
+                    },
+                    "schema": [],
+                    "externalReferences": {
+                      "connection": "9dd59a6b-72ec-4be0-8ab4-b17f9cf2e3e2"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "LakehouseTableSink",
+                  "tableActionOption": "Upsert",
+                  "applyVOrder": false,
+                  "enableTimestampNtz": false,
+                  "upsertSettings": {
+                    "keys": [
+                      "Bizimply Unique ID",
+                      "ingested_time"
+                    ]
+                  },
+                  "partitionOption": "None",
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "schema": "raw_payroll",
+                      "table": "bizimply_timecards"
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "lh_bronze",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "bfaa185b-4acd-a491-4372-f28f9141ecb9",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Tables"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  },
+                  "mappings": [
+                    {
+                      "source": {
+                        "name": "Prop_0"
+                      },
+                      "sink": {
+                        "name": "Bizimply Unique ID"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_1"
+                      },
+                      "sink": {
+                        "name": "First Name"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_2"
+                      },
+                      "sink": {
+                        "name": "Last Name"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_3"
+                      },
+                      "sink": {
+                        "name": "Employee Number"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_4"
+                      },
+                      "sink": {
+                        "name": "Department"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_5"
+                      },
+                      "sink": {
+                        "name": "Monday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_6"
+                      },
+                      "sink": {
+                        "name": "Tuesday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_7"
+                      },
+                      "sink": {
+                        "name": "Wednesday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_8"
+                      },
+                      "sink": {
+                        "name": "Thursday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_9"
+                      },
+                      "sink": {
+                        "name": "Friday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_10"
+                      },
+                      "sink": {
+                        "name": "Saturday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_11"
+                      },
+                      "sink": {
+                        "name": "Sunday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_12"
+                      },
+                      "sink": {
+                        "name": "Total Regular"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_13"
+                      },
+                      "sink": {
+                        "name": "Total Sunday"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_14"
+                      },
+                      "sink": {
+                        "name": "Total Paid Hours"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_15"
+                      },
+                      "sink": {
+                        "name": "Base Pay Rate"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_16"
+                      },
+                      "sink": {
+                        "name": "Column6"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_17"
+                      },
+                      "sink": {
+                        "name": "Paid Time Off"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_18"
+                      },
+                      "sink": {
+                        "name": "Paid Sick"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "Prop_19"
+                      },
+                      "sink": {
+                        "name": "Cash Extras 1"
+                      }
+                    },
+                    {
+                      "source": {
+                        "name": "ingested_time"
+                      },
+                      "sink": {
+                        "name": "ingested_time"
+                      }
+                    }
+                  ]
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.02:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "copy_bizimply_file",
+              "description": "One timecard CSV; ingested_time = the date in the file name (as in ADF).",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "foreach_file",
+        "dependsOn": [
+          {
+            "activity": "get_file_list",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": {
+                "value": "@concat('INSERT INTO [meta].[refresh_log] (table_name, layer_name, refresh_utc) VALUES (''', toLower('raw_payroll.bizimply_timecards'), ''', ''', toLower(first(split('raw_payroll.bizimply_timecards', '.'))), ''', SYSUTCDATETIME());')",
+                "type": "Expression"
+              },
+              "type": "NonQuery"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "00:10:00"
+        },
+        "linkedService": {
+          "name": "wh_css",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+              "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+              "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "log_refresh",
+        "description": "Appends the load to meta.refresh_log.",
+        "dependsOn": [
+          {
+            "activity": "foreach_file",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "backfill_all_files": {
+        "type": "bool",
+        "defaultValue": false
+      }
+    },
+    "libraryVariables": {
+      "vl_css_wh_artifact_id": {
+        "type": "String",
+        "variableName": "wh_artifact_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_workspace_id": {
+        "type": "String",
+        "variableName": "wh_workspace_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_endpoint": {
+        "type": "String",
+        "variableName": "wh_endpoint",
+        "libraryName": "vl_css"
+      }
+    }
+  }
+}

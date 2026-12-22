@@ -1,0 +1,84 @@
+table '13 - Google Campaign Conversions'
+	lineageTag: 55ed1963-7c6c-4733-a03b-159e2aed0714
+	sourceLineageTag: [marts].[fct_google_ads_campaign_conversions]
+
+	measure 'Google Campaigns Conversion Count' =
+			SUMX(
+				'13 - Google Campaign Conversions',
+				[Total Conversions]
+			)
+		formatString: #,0
+		displayFolder: _Direct Measures
+		lineageTag: 30c337e8-7c16-4a3b-8a92-40559d535486
+
+	measure 'Google Campaigns Conversion Value' =
+			SUMX(
+				'13 - Google Campaign Conversions',
+				[Total Conversions Value]
+			)
+		formatString: #,0
+		displayFolder: _Direct Measures
+		lineageTag: 92776d1a-f464-4473-b868-73e2624950b7
+
+	column 'Conversion Action Category'
+		dataType: string
+		lineageTag: 1f50cb9d-85f0-446e-9ae8-02a7c4741ac0
+		sourceLineageTag: conversion_action_category
+		summarizeBy: none
+		sourceColumn: conversion_action_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conversion Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e6c7b847-8846-4965-8acc-b9588f0acc57
+		sourceLineageTag: conversion_date
+		summarizeBy: none
+		sourceColumn: conversion_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Total Conversions'
+		dataType: double
+		formatString: Currency
+		lineageTag: a93b7dca-5e25-4340-ba93-556957907fd0
+		sourceLineageTag: total_conversions
+		summarizeBy: sum
+		sourceColumn: total_conversions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Conversions Value'
+		dataType: double
+		formatString: Currency
+		lineageTag: 608edb0c-23cd-433d-ab97-a82956d8a96b
+		sourceLineageTag: total_conversions_value
+		summarizeBy: sum
+		sourceColumn: total_conversions_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Campaign ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 684b30c0-f07f-41cd-ac40-4bdcb5f2ce22
+		sourceLineageTag: campaign_id
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '13 - Google Campaign Conversions' = entity
+		mode: directLake
+		source
+			entityName: fct_google_ads_campaign_conversions
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

@@ -1,0 +1,125 @@
+table '11 - Emails'
+	lineageTag: 94b7b660-9178-4789-9928-d2fe0b496434
+	sourceLineageTag: [marts].[fct_exchange_emails_with_customer]
+
+	column 'Received Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8a246d6f-d944-422a-9265-39f3c5d945bb
+		sourceLineageTag: received_date
+		summarizeBy: none
+		sourceColumn: received_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Subject
+		dataType: string
+		lineageTag: 83b56e34-241e-4e9a-b281-a7937b580b27
+		sourceLineageTag: subject
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Body Preview'
+		dataType: string
+		lineageTag: 9c7e5677-f6d9-46cb-b98e-271626375b16
+		sourceLineageTag: body_preview
+		summarizeBy: none
+		sourceColumn: body_preview
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 895afb2b-5c93-4eec-841c-fca1f4a297f6
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 6897752a-af29-4e49-8854-22a8c422416b
+		sourceLineageTag: address
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ingested Time'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 82dee392-104c-4798-b0ca-e26d3eda4654
+		sourceLineageTag: ingested_time
+		summarizeBy: none
+		sourceColumn: ingested_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Mailbox Upn'
+		dataType: string
+		lineageTag: 7f68d16c-d8b0-4257-bc2d-f922c2b900e3
+		sourceLineageTag: source_mailbox_upn
+		summarizeBy: none
+		sourceColumn: source_mailbox_upn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conversation Index'
+		dataType: string
+		lineageTag: 877eb5a9-0fa7-45b3-8dd5-43b27ed5462b
+		sourceLineageTag: conversation_index
+		summarizeBy: none
+		sourceColumn: conversation_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Link'
+		dataType: string
+		lineageTag: 166bf833-a768-4620-aa77-7dd7dab70007
+		sourceLineageTag: web_link
+		summarizeBy: none
+		sourceColumn: web_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Body Text'
+		dataType: string
+		lineageTag: 3dc71cdf-b230-4c49-9a75-f26dd93536e8
+		sourceLineageTag: body_text
+		summarizeBy: none
+		sourceColumn: body_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Code'
+		dataType: string
+		isHidden
+		lineageTag: 5904cb47-b3c0-40a1-847d-6c9c70aa1b81
+		sourceLineageTag: customer_code
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conversation ID'
+		dataType: string
+		lineageTag: 5e9263f9-b922-4371-ac68-5c42a4af47dc
+		sourceLineageTag: conversation_id
+		summarizeBy: none
+		sourceColumn: conversation_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '11 - Emails' = entity
+		mode: directLake
+		source
+			entityName: fct_exchange_emails_with_customer
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

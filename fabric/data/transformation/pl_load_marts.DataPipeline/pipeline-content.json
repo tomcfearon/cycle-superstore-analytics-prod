@@ -1,0 +1,183 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[int].[usp_load_ccdata_int]",
+          "storedProcedureParameters": {
+            "ForceFullLoad": {
+              "value": {
+                "value": "@pipeline().parameters.force_full_load",
+                "type": "Expression"
+              },
+              "type": "Boolean"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_css",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+              "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+              "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "load_int",
+        "description": "ERP int tables (product code mapping, service product, ...).",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": false,
+          "batchCount": 4,
+          "items": {
+            "value": "@createArray('usp_load_warehouse_dimensions', 'usp_load_warehouse_facts')",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "SqlServerStoredProcedure",
+              "typeProperties": {
+                "storedProcedureName": {
+                  "value": "@concat('[marts].[', item(), ']')",
+                  "type": "Expression"
+                },
+                "storedProcedureParameters": {
+                  "ForceFullLoad": {
+                    "value": {
+                      "value": "@pipeline().parameters.force_full_load",
+                      "type": "Expression"
+                    },
+                    "type": "Boolean"
+                  },
+                  "ReprocessDays": {
+                    "value": {
+                      "value": "@pipeline().parameters.reprocess_days",
+                      "type": "Expression"
+                    },
+                    "type": "Int32"
+                  }
+                }
+              },
+              "linkedService": {
+                "name": "wh_css",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+                    "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+                    "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "load_marts",
+              "description": "Runs one mart orchestration procedure.",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "foreach_mart_loader",
+        "dependsOn": [
+          {
+            "activity": "load_int",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[marts].[usp_load_warehouse_freshness]",
+          "storedProcedureParameters": {
+            "ForceFullLoad": {
+              "value": {
+                "value": "@pipeline().parameters.force_full_load",
+                "type": "Expression"
+              },
+              "type": "Boolean"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_css",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+              "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+              "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "load_freshness",
+        "description": "Date dimension and refresh cards last: both read this run's fact refresh times",
+        "dependsOn": [
+          {
+            "activity": "foreach_mart_loader",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "force_full_load": {
+        "type": "bool",
+        "defaultValue": false
+      },
+      "reprocess_days": {
+        "type": "int",
+        "defaultValue": 0
+      }
+    },
+    "libraryVariables": {
+      "vl_css_wh_artifact_id": {
+        "type": "String",
+        "variableName": "wh_artifact_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_workspace_id": {
+        "type": "String",
+        "variableName": "wh_workspace_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_endpoint": {
+        "type": "String",
+        "variableName": "wh_endpoint",
+        "libraryName": "vl_css"
+      }
+    }
+  }
+}

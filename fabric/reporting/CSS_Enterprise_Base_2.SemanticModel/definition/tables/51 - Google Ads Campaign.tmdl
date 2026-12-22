@@ -1,0 +1,39 @@
+table '51 - Google Ads Campaign'
+	lineageTag: 1cbba7d0-b4b8-4a07-b29b-913f802b28bb
+	sourceLineageTag: [marts].[dim_google_ads_campaign]
+
+	column 'Campaign ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d6e92c-9bbe-4669-b4c3-7916a43171fd
+		sourceLineageTag: campaign_id
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Campaign Name'
+		dataType: string
+		lineageTag: cd74c299-0fab-4934-9fbf-ccbf1e8e993f
+		sourceLineageTag: campaign_name
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Funnel Type'
+		dataType: string
+		lineageTag: 3f494835-266c-4a60-948b-ddd6db710dee
+		sourceLineageTag: funnel_type
+		summarizeBy: none
+		sourceColumn: funnel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '51 - Google Ads Campaign' = entity
+		mode: directLake
+		source
+			entityName: dim_google_ads_campaign
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

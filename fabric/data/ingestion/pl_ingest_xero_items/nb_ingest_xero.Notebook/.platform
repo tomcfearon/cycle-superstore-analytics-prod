@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ingest_xero"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6f1d2c4a-8b3e-4f7a-9c5d-2e8a1b7c3d90"
+  }
+}

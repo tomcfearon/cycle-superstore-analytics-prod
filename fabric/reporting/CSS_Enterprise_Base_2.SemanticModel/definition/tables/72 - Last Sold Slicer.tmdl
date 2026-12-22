@@ -1,0 +1,41 @@
+table '72 - Last Sold Slicer'
+	lineageTag: 127b3105-6b3e-421f-bd77-f751db0ce021
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 6d01444a-98bc-4545-b415-0e75f9b25fc5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition '72 - Last Sold Slicer' = calculated
+		mode: import
+		source = ```
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        FILTER(
+				            ADDCOLUMNS(
+				                VALUES( '42 - Product'[Product Key] ),
+				                "@LastSold", 
+				                    MAX(
+				                        CALCULATE( MAX( '01 - Order Invoices'[Invoice Date] ) ),
+				                        CALCULATE( MAX( '02 - Till Invoices'[Invoice Date] ) )
+				                    ),
+				                "@SOH", [Stock On Hand]
+				            ),
+				            NOT ISBLANK( [@LastSold] ) && [@SOH] > 0
+				        ),
+				        "Date", [@LastSold]
+				    )
+				)
+				```
+
+	annotation PBI_Id = 075f4adc16db4708aeaf162516e9db84
+

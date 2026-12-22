@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.3.0-preview.2" />
+  <PropertyGroup>
+    <Name>wh_css</Name>
+    <ProjectGuid>{00000000-0000-0000-0000-000000000000}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlDwUnifiedDatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultCollation>Latin1_General_100_CI_AS_KS_WS_SC_UTF8</DefaultCollation>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.Dacpacs.FabricDw">
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+      <Version>170.0.2</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Build Remove=".sharedqueries\**" />
+  </ItemGroup>
+  <!-- Pre/post-deployment scripts (config seeds) run before and after every DACPAC publish; they are not schema objects, so they are excluded from the model build -->
+  <ItemGroup>
+    <Build Remove="scripts\**" />
+    <PreDeploy Include="scripts\pre_deployment\pre_deployment.sql" />
+    <PostDeploy Include="scripts\post_deployment\post_deployment.sql" />
+  </ItemGroup>
+  <!-- Build-only description of the lh_bronze Lakehouse (from ../lh_bronze_schema) so stg views' lh_bronze.raw_*.* references validate. Deployed by DACPAC publish (data_platform/ops/deploy-wh-fabric.ps1), NOT Fabric Git sync: Fabric does not support warehouse-to-SQL-endpoint dependencies in Git or deployment pipelines -->
+  <ItemGroup>
+    <ArtifactReference Include="references\lh_bronze.dacpac">
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>lh_bronze</DatabaseVariableLiteralValue>
+    </ArtifactReference>
+  </ItemGroup>
+  <Target Name="BeforeBuild">
+    <Delete Files="$(BaseIntermediateOutputPath)\project.assets.json" />
+  </Target>
+</Project>

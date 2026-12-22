@@ -1,0 +1,540 @@
+table '42 - Product'
+	lineageTag: cc8ff03e-0c53-4aa2-aeba-a4cb1cc90049
+	sourceLineageTag: [marts].[dim_product]
+
+	column 'Product Key'
+		dataType: string
+		isKey
+		lineageTag: e7accd7a-601a-4da5-bc5d-22380c84b0f6
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Code'
+		dataType: string
+		lineageTag: 0f94b609-e2d2-4d71-9a52-4cc7eefb172c
+		sourceLineageTag: stock_code
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 1844fb22-27b4-492c-8b61-ee500e7f9fea
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: f936d1a2-07f5-4ac1-aade-72677ddd67b7
+		sourceLineageTag: title
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Model'
+		dataType: string
+		lineageTag: 06a5b716-f705-4a9e-9683-a65fbe5d8a2e
+		sourceLineageTag: product_group_title
+		summarizeBy: none
+		sourceColumn: product_group_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6c1a6938-baee-4652-b612-9cbda7f45120
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: e3f6168f-b0d4-422b-908d-e4180e979574
+		sourceLineageTag: subcategory
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retail Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 2cb7928b-02f7-487c-b467-89df29a9ed29
+		sourceLineageTag: retail_price
+		summarizeBy: sum
+		sourceColumn: retail_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 935628c9-64f4-420d-8e8f-cd0b0568cc36
+		sourceLineageTag: cost_price
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Cost Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 9f7840c0-98ab-480b-86e7-7be75cc7bbb5
+		sourceLineageTag: average_cost_price
+		summarizeBy: sum
+		sourceColumn: average_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 1'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 46a379ef-71eb-45dc-af7f-006980765e1e
+		sourceLineageTag: selling_price_1
+		summarizeBy: sum
+		sourceColumn: selling_price_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 2'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 7bb2db4a-1f87-476e-8479-3d832beeb841
+		sourceLineageTag: selling_price_2
+		summarizeBy: sum
+		sourceColumn: selling_price_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 3'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 7493a558-a318-4fff-91e6-bac56f94462a
+		sourceLineageTag: selling_price_3
+		summarizeBy: sum
+		sourceColumn: selling_price_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 4'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 7ba44eb2-0aad-474c-8e67-6241ec142ef1
+		sourceLineageTag: selling_price_4
+		summarizeBy: sum
+		sourceColumn: selling_price_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 5'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 753e0688-9bb1-4cd2-ac7c-6a88dc171231
+		sourceLineageTag: selling_price_5
+		summarizeBy: sum
+		sourceColumn: selling_price_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 6'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 0ed9be14-b31e-49b5-bcd6-ff31bdf6291a
+		sourceLineageTag: selling_price_6
+		summarizeBy: sum
+		sourceColumn: selling_price_6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price 7'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 793875db-06b0-4d67-b4c7-26bfd9fbcb2d
+		sourceLineageTag: selling_price_7
+		summarizeBy: sum
+		sourceColumn: selling_price_7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: db53766f-aff6-43d0-8ac9-0a58657cbb13
+		sourceLineageTag: sale_price
+		summarizeBy: sum
+		sourceColumn: sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trade Sale Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: d84fbf9e-0bc3-4dd6-9dab-2f83df7abe6a
+		sourceLineageTag: trade_sale_price
+		summarizeBy: sum
+		sourceColumn: trade_sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Active'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f752e40c-ed03-475d-942d-3645b0b9826c
+		sourceLineageTag: is_active
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is On Web'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 959de1d7-df8c-4a9c-88de-539bf2fb025e
+		sourceLineageTag: is_on_web
+		summarizeBy: none
+		sourceColumn: is_on_web
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Discontinued'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2aec0c82-1c49-4416-8fee-dac3dfcf6731
+		sourceLineageTag: is_discontinued
+		summarizeBy: none
+		sourceColumn: is_discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 70613b2f-6a7b-4641-92d8-2e6dfb062213
+		sourceLineageTag: color
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: e1525570-4ec9-48f4-a366-f6ff865ea19d
+		sourceLineageTag: size
+		summarizeBy: none
+		sourceColumn: size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Link'
+		dataType: string
+		lineageTag: 82f61538-e10c-4732-8a70-1b1dd67ba0c8
+		sourceLineageTag: web_link
+		summarizeBy: none
+		sourceColumn: web_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main Image Link'
+		dataType: string
+		lineageTag: a3786fca-e019-4daf-8353-b57e8401ab0d
+		sourceLineageTag: main_image_link
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: main_image_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 19b64b08-21bc-43cf-8628-d2a0d2f0f987
+		sourceLineageTag: gender
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Material'
+		dataType: string
+		lineageTag: df5e22c7-3763-49a4-8766-519813e2717b
+		sourceLineageTag: item_material
+		summarizeBy: none
+		sourceColumn: item_material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: adc4af35-e0b0-4b30-851d-ca633a8f3b7b
+		sourceLineageTag: web_price
+		summarizeBy: sum
+		sourceColumn: web_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Extended Warehouse Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: e40c8290-7b51-4573-9e3f-4ce95f9da93e
+		sourceLineageTag: extended_warehouse_quantity
+		summarizeBy: sum
+		sourceColumn: extended_warehouse_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Year'
+		dataType: string
+		lineageTag: b89da7df-cdfd-40c5-9fb7-097053c21c64
+		sourceLineageTag: model_year
+		summarizeBy: none
+		sourceColumn: model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is New'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 76bf4c26-9437-4bd0-8ed3-50bb577bdcec
+		sourceLineageTag: is_new
+		summarizeBy: none
+		sourceColumn: is_new
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 49d36424-6a66-48cd-a2d6-ac2184f28581
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Group ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b521641-2c9d-4510-8948-391b7028b170
+		sourceLineageTag: product_group_id
+		summarizeBy: count
+		sourceColumn: product_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Type'
+		dataType: string
+		lineageTag: 0ce26bf7-83ce-4920-ac35-c11bc4aa619c
+		sourceLineageTag: stock_type
+		summarizeBy: none
+		sourceColumn: stock_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bike Category'
+		dataType: string
+		lineageTag: 3802ccfe-983d-46bb-a939-ca22922a41ee
+		sourceLineageTag: bike_category
+		summarizeBy: none
+		sourceColumn: bike_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bike/Sundry
+		dataType: string
+		lineageTag: 6a5cd2b7-bcc8-4a48-8260-2af51b796203
+		sourceLineageTag: bike_sundry
+		summarizeBy: none
+		sourceColumn: bike_sundry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Distribution'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ea231e18-2fc3-4182-917e-994bc57035b7
+		sourceLineageTag: is_distribution
+		summarizeBy: none
+		sourceColumn: is_distribution
+
+		annotation SummarizationSetBy = Automatic
+
+	column Electric/Manual
+		dataType: string
+		lineageTag: 01ae220b-fc8c-4c94-96e4-c74b11a4b72b
+		sourceLineageTag: electric_manual_sundry
+		summarizeBy: none
+		sourceColumn: electric_manual_sundry
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bike Type'
+		dataType: string
+		lineageTag: 4f518631-d9f5-4823-91a0-95aae924ee8d
+		sourceLineageTag: main_bike_type
+		summarizeBy: none
+		sourceColumn: main_bike_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Main/Sundry
+		dataType: string
+		lineageTag: 6f207030-afee-40a2-9c25-4215dd499c14
+		sourceLineageTag: main_sundry_repairs
+		summarizeBy: none
+		sourceColumn: main_sundry_repairs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ERP Brand'
+		dataType: string
+		lineageTag: 54f8f835-2e74-42fa-bcc6-c72097bfeb74
+		sourceLineageTag: erp_brand
+		summarizeBy: none
+		sourceColumn: erp_brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store DB Title'
+		dataType: string
+		lineageTag: d77e82fb-1a15-4d25-87a9-f3ddee20244a
+		sourceLineageTag: store_db_title
+		summarizeBy: none
+		sourceColumn: store_db_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Type'
+		dataType: string
+		lineageTag: 63778485-062d-49d2-a146-860384ac876c
+		sourceLineageTag: category_type
+		summarizeBy: none
+		sourceColumn: category_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subcategory Type'
+		dataType: string
+		lineageTag: 3afa6757-73bf-4e14-b324-862cce3f6678
+		sourceLineageTag: subcategory_type
+		summarizeBy: none
+		sourceColumn: subcategory_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Variant Descriptor'
+		dataType: string
+		lineageTag: 307e56dc-4d8a-41b3-8b3f-383443e76aa8
+		sourceLineageTag: variant_descriptor
+		summarizeBy: none
+		sourceColumn: variant_descriptor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distribution
+		dataType: string
+		lineageTag: ad0a8894-6554-481f-be80-1fa9b45b85e7
+		sourceLineageTag: distribution_label
+		summarizeBy: none
+		sourceColumn: distribution_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benchmark Price'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: cbbb05a4-53a9-4483-ac21-8f3b75d5d194
+		sourceLineageTag: benchmark_price
+		summarizeBy: sum
+		sourceColumn: benchmark_price
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Suggested Price'
+		dataType: decimal
+		lineageTag: 3a3b9c8e-0b21-41d0-a486-212a66d6c608
+		sourceLineageTag: suggested_price
+		summarizeBy: sum
+		sourceColumn: suggested_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discontinued
+		dataType: string
+		lineageTag: f2d3193e-8d12-48f3-98f4-3e932beb0288
+		sourceLineageTag: discontinued_label
+		summarizeBy: none
+		sourceColumn: discontinued_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clean Product Name'
+		dataType: string
+		lineageTag: e05a688f-8b8c-419b-95f5-c50b166b2ff5
+		sourceLineageTag: clean_product_name
+		summarizeBy: none
+		sourceColumn: clean_product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retail Price Band'
+		dataType: string
+		lineageTag: 2502983c-cb6c-4bf6-871d-40b8fdb7b360
+		sourceLineageTag: retail_price_band
+		summarizeBy: none
+		sortByColumn: 'Price Band Sort'
+		sourceColumn: retail_price_band
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Band Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96120cc6-6767-451b-ae0c-35219c4fd560
+		sourceLineageTag: retail_price_band_sort
+		summarizeBy: sum
+		sourceColumn: retail_price_band_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Link Display'
+		dataType: string
+		lineageTag: b6bd110b-9cca-48d2-8582-e2492da2ea11
+		sourceLineageTag: web_link_display
+		summarizeBy: none
+		sourceColumn: web_link_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ERP Status'
+		dataType: string
+		lineageTag: a02ec0e8-f0ba-4f60-9b9a-baed0f627399
+		sourceLineageTag: erp_status
+		summarizeBy: none
+		sourceColumn: erp_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '42 - Product' = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

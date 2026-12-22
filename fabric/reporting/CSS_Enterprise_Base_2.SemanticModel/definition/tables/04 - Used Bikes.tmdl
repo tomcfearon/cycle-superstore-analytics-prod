@@ -1,0 +1,247 @@
+table '04 - Used Bikes'
+	lineageTag: ce837651-afc3-4382-ae62-e8359e3a7531
+	sourceLineageTag: [marts].[fct_used_bikes_memo]
+
+	column 'Service Order Number'
+		dataType: string
+		lineageTag: a5e70eae-3113-483d-8e69-0c11190f35b7
+		sourceLineageTag: service_order_number
+		summarizeBy: none
+		sourceColumn: service_order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Memo Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c449c3dd-f092-4466-b6db-bbfe411b9f49
+		sourceLineageTag: memo_date
+		summarizeBy: none
+		sourceColumn: memo_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sold Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 80d70ef7-6fff-4f24-8fb7-3029111abfb8
+		sourceLineageTag: sold_date
+		summarizeBy: none
+		sourceColumn: sold_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: 505b37ed-69f9-4080-9f6d-49cf5ff7c7c4
+		sourceLineageTag: customer_code
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sold Customer Code'
+		dataType: string
+		lineageTag: d8f4512e-9ad3-46d6-b6c3-03e6fef86798
+		sourceLineageTag: sold_customer_code
+		summarizeBy: none
+		sourceColumn: sold_customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salesperson1 Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0672bcbf-2327-4735-9e7e-e8afc4ae0cf7
+		sourceLineageTag: salesperson1_key
+		summarizeBy: none
+		sourceColumn: salesperson1_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salesperson2 Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 855881b5-13d9-480d-aebb-713e66ad09ed
+		sourceLineageTag: salesperson2_key
+		summarizeBy: count
+		sourceColumn: salesperson2_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sold Salesperson Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e6311042-dd83-4cef-8c2a-0c3961660491
+		sourceLineageTag: sold_salesperson_key
+		summarizeBy: none
+		sourceColumn: sold_salesperson_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 6becd717-ffe9-41d5-980d-a62f1612eab2
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: c232100d-4423-4415-ba18-831dcb3cf5e2
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retail Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: f2e963f6-0937-4ece-bce3-931c1860a3f7
+		sourceLineageTag: retail_price
+		summarizeBy: sum
+		sourceColumn: retail_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: e42bdd1c-47ff-4879-a33f-9f4366dc0733
+		sourceLineageTag: cost_price
+		summarizeBy: sum
+		sourceColumn: cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sale Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: 81509591-6a55-4ee4-ba5d-2e6cbd97c8bc
+		sourceLineageTag: sale_price
+		summarizeBy: sum
+		sourceColumn: sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sold Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: 6b2c5a4d-b148-4c4e-8907-51cacb042c5d
+		sourceLineageTag: sold_price
+		summarizeBy: sum
+		sourceColumn: sold_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sold Payment Amount'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: b27b46d8-f3e7-416d-8ebe-fe9a19118cd7
+		sourceLineageTag: sold_payment_amount
+		summarizeBy: sum
+		sourceColumn: sold_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Service Cost Price'
+		dataType: decimal
+		formatString: Currency
+		lineageTag: f2544588-9829-472e-bef9-e64311089940
+		sourceLineageTag: service_cost_price
+		summarizeBy: sum
+		sourceColumn: service_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Used Bike Status'
+		dataType: string
+		lineageTag: ed517582-9795-4852-8841-b43312b01845
+		sourceLineageTag: used_bike_status
+		summarizeBy: none
+		sourceColumn: used_bike_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Used Bike Category'
+		dataType: string
+		lineageTag: a1421cb3-692d-464d-b2c1-2e3dfdaf6e7f
+		sourceLineageTag: used_bike_category
+		summarizeBy: none
+		sourceColumn: used_bike_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Status'
+		dataType: string
+		lineageTag: fd6a8000-a16b-43dc-8899-26a8dcc50e4d
+		sourceLineageTag: web_status
+		summarizeBy: none
+		sourceColumn: web_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Channel'
+		dataType: string
+		lineageTag: 02672ffe-0c94-4f97-a7fe-a1c1bb3bf115
+		sourceLineageTag: order_channel
+		summarizeBy: none
+		sourceColumn: order_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Used Bike ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 74ce992d-72cd-48e1-b43a-9544293df213
+		sourceLineageTag: used_bike_id
+		summarizeBy: count
+		sourceColumn: used_bike_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Web Bike ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: af9a7c38-2a27-4787-b090-d9ece77581b4
+		sourceLineageTag: web_bike_id
+		summarizeBy: count
+		sourceColumn: web_bike_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: string
+		lineageTag: a012823b-c1bd-4974-9af3-d40cf845cb2c
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '04 - Used Bikes' = entity
+		mode: directLake
+		source
+			entityName: fct_used_bikes_memo
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

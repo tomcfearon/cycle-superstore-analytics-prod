@@ -1,0 +1,304 @@
+{
+  "properties": {
+    "description": "Copies the last 8 days of email from the shared mailboxes into lh_bronze.raw_365.365_mail (upsert on message_id). Replaces ADF \"Outlook Mail\".",
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@pipeline().parameters.mailboxes",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "requestMethod": "GET",
+                  "paginationRules": {
+                    "AbsoluteUrl": "$['@odata.nextLink']"
+                  },
+                  "httpRequestTimeout": "00:03:00",
+                  "requestInterval": "00.00:00:00.010",
+                  "additionalColumns": [
+                    {
+                      "name": "source_mailbox_upn",
+                      "value": {
+                        "value": "@item()",
+                        "type": "Expression"
+                      }
+                    },
+                    {
+                      "name": "ingested_time",
+                      "value": {
+                        "value": "@utcNow()",
+                        "type": "Expression"
+                      }
+                    }
+                  ],
+                  "datasetSettings": {
+                    "type": "RestResource",
+                    "typeProperties": {
+                      "relativeUrl": {
+                        "value": "@concat('users/', item(), '/messages?$filter=receivedDateTime ge ', addDays(utcNow(), -8, 'yyyy-MM-ddTHH:mm:ssZ'), '&$select=receivedDateTime,subject,bodyPreview,from,conversationId,id,conversationIndex,webLink,body&$top=50')",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "externalReferences": {
+                      "connection": "db5ff676-70d8-4bad-bdae-5fe1b1b1dfce"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "LakehouseTableSink",
+                  "tableActionOption": "Upsert",
+                  "applyVOrder": false,
+                  "enableTimestampNtz": false,
+                  "upsertSettings": {
+                    "keys": [
+                      "message_id"
+                    ]
+                  },
+                  "partitionOption": "None",
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "schema": "raw_365",
+                      "table": "365_mail"
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "lh_bronze",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "bfaa185b-4acd-a491-4372-f28f9141ecb9",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Tables"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "collectionReference": "$['value']",
+                  "mappings": [
+                    {
+                      "source": {
+                        "path": "['receivedDateTime']"
+                      },
+                      "sink": {
+                        "name": "receivedDateTime",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['subject']"
+                      },
+                      "sink": {
+                        "name": "subject",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['bodyPreview']"
+                      },
+                      "sink": {
+                        "name": "bodyPreview",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['from']['emailAddress']['name']"
+                      },
+                      "sink": {
+                        "name": "name",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['from']['emailAddress']['address']"
+                      },
+                      "sink": {
+                        "name": "address",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['conversationId']"
+                      },
+                      "sink": {
+                        "name": "conversation_id",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['conversationIndex']"
+                      },
+                      "sink": {
+                        "name": "conversation_index",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['webLink']"
+                      },
+                      "sink": {
+                        "name": "webLink",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['body']['contentType']"
+                      },
+                      "sink": {
+                        "name": "body_content_type",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['body']['content']"
+                      },
+                      "sink": {
+                        "name": "body_text",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "['id']"
+                      },
+                      "sink": {
+                        "name": "message_id",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "$['source_mailbox_upn']"
+                      },
+                      "sink": {
+                        "name": "source_mailbox_upn",
+                        "type": "String"
+                      }
+                    },
+                    {
+                      "source": {
+                        "path": "$['ingested_time']"
+                      },
+                      "sink": {
+                        "name": "ingested_time",
+                        "type": "DateTime"
+                      }
+                    }
+                  ]
+                },
+                "enableStaging": true
+              },
+              "policy": {
+                "timeout": "0.02:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "copy_mailbox_messages",
+              "description": "Messages received in the last 8 days for one mailbox (Graph, follows @odata.nextLink pages).",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "foreach_mailbox",
+        "dependsOn": []
+      },
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": {
+                "value": "@concat('INSERT INTO [meta].[refresh_log] (table_name, layer_name, refresh_utc) VALUES (''', toLower('raw_365.365_mail'), ''', ''', toLower(first(split('raw_365.365_mail', '.'))), ''', SYSUTCDATETIME());')",
+                "type": "Expression"
+              },
+              "type": "NonQuery"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "00:10:00"
+        },
+        "linkedService": {
+          "name": "wh_css",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+              "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+              "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "log_refresh",
+        "description": "Appends the load to meta.refresh_log.",
+        "dependsOn": [
+          {
+            "activity": "foreach_mailbox",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "mailboxes": {
+        "type": "array",
+        "defaultValue": [
+          "web@cyclesuperstore.ie",
+          "sales@cyclesuperstore.ie",
+          "workshop@cyclesuperstore.ie",
+          "sales@caratrade.com"
+        ]
+      }
+    },
+    "libraryVariables": {
+      "vl_css_wh_artifact_id": {
+        "type": "String",
+        "variableName": "wh_artifact_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_workspace_id": {
+        "type": "String",
+        "variableName": "wh_workspace_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_endpoint": {
+        "type": "String",
+        "variableName": "wh_endpoint",
+        "libraryName": "vl_css"
+      }
+    }
+  }
+}

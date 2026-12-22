@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  BUILD-ONLY reference project. Never published.
+  Describes the raw_* tables in the lh_bronze Lakehouse (which Data Factory creates on load)
+  so the wh_css build can validate its three-part lh_bronze.raw_*.* references.
+  Output dacpac is copied to ../wh_css/references/lh_bronze.dacpac.
+-->
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.3.0-preview.2" />
+  <PropertyGroup>
+    <Name>lh_bronze_schema</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlDwUnifiedDatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultCollation>Latin1_General_100_CI_AS_KS_WS_SC_UTF8</DefaultCollation>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.Dacpacs.FabricDw">
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+      <Version>170.0.2</Version>
+    </PackageReference>
+  </ItemGroup>
+  <!-- Copy the built dacpac next to wh_css so the wh_css build (local and CI) can reference it -->
+  <Target Name="CopyReferenceDacpac" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildProjectDirectory)\..\wh_css\references\lh_bronze.dacpac" />
+  </Target>
+</Project>

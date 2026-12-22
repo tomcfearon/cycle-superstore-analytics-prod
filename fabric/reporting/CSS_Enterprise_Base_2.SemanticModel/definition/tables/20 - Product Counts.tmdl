@@ -1,0 +1,61 @@
+table '20 - Product Counts'
+	lineageTag: fd3cdc92-cc64-4523-ae39-47415eb4f3ea
+	sourceLineageTag: [marts].[fct_product_counts]
+
+	column 'Product Key'
+		dataType: string
+		lineageTag: b292d778-015d-481f-8e73-b2f2f836bc93
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Counted'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b0515e14-2222-4ebc-b68a-d911a8c08ed4
+		sourceLineageTag: date_counted
+		summarizeBy: none
+		sourceColumn: date_counted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: 40c62829-fabf-4d51-8555-2518916df51a
+		sourceLineageTag: location_name
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity On Hand'
+		dataType: int64
+		formatString: 0
+		lineageTag: e32e1ff6-9c39-44f4-a671-0887a842033b
+		sourceLineageTag: quantity_on_hand
+		summarizeBy: sum
+		sourceColumn: quantity_on_hand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity On Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7ea7a4d-57ab-40ae-bdbe-0d1ec9f063a1
+		sourceLineageTag: quantity_on_order
+		summarizeBy: sum
+		sourceColumn: quantity_on_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '20 - Product Counts' = entity
+		mode: directLake
+		source
+			entityName: fct_product_counts
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

@@ -1,0 +1,58 @@
+table '47 - Transaction'
+	lineageTag: 47000047-0047-4047-8047-000000000047
+	sourceLineageTag: [marts].[dim_transaction]
+
+	column 'Transaction Key'
+		dataType: string
+		isKey
+		lineageTag: 47000001-0001-4001-8001-000000047001
+		sourceLineageTag: transaction_key
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: transaction_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document Number'
+		dataType: string
+		lineageTag: 47000002-0002-4002-8002-000000047002
+		sourceLineageTag: document_number
+		summarizeBy: none
+		sourceColumn: document_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document Type'
+		dataType: string
+		lineageTag: 47000003-0003-4003-8003-000000047003
+		sourceLineageTag: document_type
+		summarizeBy: none
+		sourceColumn: document_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal Note'
+		dataType: string
+		lineageTag: 47000004-0004-4004-8004-000000047004
+		sourceLineageTag: internal_note
+		summarizeBy: none
+		sourceColumn: internal_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 7fe071c3-22af-4e2f-a79c-d03a6911d281
+		sourceLineageTag: transaction_type
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '47 - Transaction' = entity
+		mode: directLake
+		source
+			entityName: dim_transaction
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

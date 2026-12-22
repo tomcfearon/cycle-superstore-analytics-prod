@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_ingest_outlook_mail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1f2f730f-1e39-4e39-a717-ee5572b62d37"
+  }
+}

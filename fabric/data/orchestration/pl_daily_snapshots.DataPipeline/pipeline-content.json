@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "Daily 9pm: inventory and price snapshots. Replaces ADF trigger \"Daily 9pm Snapshots\".",
+    "activities": [
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "e7a02de0-6dac-41a3-94f3-a65bcb53e0ff",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "run_pl_snapshot_inventory",
+        "dependsOn": []
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "aae89334-8147-4368-8a2f-9260d1e7be76",
+            "type": "PipelineReference"
+          },
+          "parameters": {},
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "run_pl_snapshot_prices",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {}
+  }
+}

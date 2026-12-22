@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "Test",
+  "variableOverrides": [
+    {
+      "name": "wh_workspace_id",
+      "value": "1d38c004-9ec8-44ef-bb3f-3cbe48da6e4b"
+    },
+    {
+      "name": "wh_endpoint",
+      "value": "<test-sql-endpoint>.datawarehouse.fabric.microsoft.com"
+    },
+    {
+      "name": "wh_artifact_id",
+      "value": "b4ad7608-a24a-4683-b7db-21d7cb058589"
+    }
+  ]
+}

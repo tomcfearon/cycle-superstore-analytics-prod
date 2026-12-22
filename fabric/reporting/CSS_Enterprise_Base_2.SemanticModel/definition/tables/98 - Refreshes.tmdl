@@ -1,0 +1,61 @@
+table '98 - Refreshes'
+	lineageTag: 8d579c9f-60e5-4a01-8f53-616e3f45a346
+	sourceLineageTag: [marts].[refresh_status]
+
+	column 'Table Name'
+		dataType: string
+		lineageTag: ec16568c-47c9-408f-b914-095de8a5afde
+		sourceLineageTag: table_name
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Layer Name'
+		dataType: string
+		lineageTag: 5c006a5f-1c4a-4ab4-bbe1-79dddba75ade
+		sourceLineageTag: layer_name
+		summarizeBy: none
+		sourceColumn: layer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Refresh
+		dataType: int64
+		formatString: 0
+		lineageTag: a69ea058-4b3d-4f8f-bc2a-c98eb3ad2181
+		sourceLineageTag: refresh
+		summarizeBy: sum
+		sourceColumn: refresh
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Refresh Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4b943ce5-426f-492d-99e8-b48851bfbe34
+		sourceLineageTag: last_refresh_date
+		summarizeBy: none
+		sourceColumn: last_refresh_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Refresh UTC'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 750edc98-a2da-4896-9ec3-47fc0a676a17
+		sourceLineageTag: last_refresh_utc
+		summarizeBy: none
+		sourceColumn: last_refresh_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '98 - Refreshes' = entity
+		mode: directLake
+		source
+			entityName: refresh_status
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

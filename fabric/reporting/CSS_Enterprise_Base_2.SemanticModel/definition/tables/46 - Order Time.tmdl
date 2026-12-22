@@ -1,0 +1,91 @@
+table '46 - Order Time'
+	lineageTag: cc50ff5a-850e-42f2-97cc-8d0f0f7a1927
+	sourceLineageTag: [marts].[dim_order_time]
+
+	column 'Second Of Day'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c62cc8e-d8d3-44d9-a608-a2026508818a
+		sourceLineageTag: second_of_day
+		summarizeBy: none
+		sourceColumn: second_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: db656bdc-cb5c-4d88-a866-bd336a1225b2
+		sourceLineageTag: hour_number
+		summarizeBy: none
+		sourceColumn: hour_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Minute Of Hour'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94575bcf-984d-4c55-8763-34a564f3fdb8
+		sourceLineageTag: minute_of_hour
+		summarizeBy: none
+		sourceColumn: minute_of_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Second Of Minute'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26678235-210c-4484-9834-1892515da1dc
+		sourceLineageTag: second_of_minute
+		summarizeBy: none
+		sourceColumn: second_of_minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7f5e6f08-36e7-43a2-81b3-31408c8e9561
+		sourceLineageTag: time
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hour
+		dataType: string
+		lineageTag: e70f251a-12b3-4339-84fc-43d138261acc
+		sourceLineageTag: hour
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Hours Category'
+		dataType: string
+		lineageTag: 84b2366c-8e71-42a0-83ea-45afe525e371
+		sourceLineageTag: store_hours_category
+		summarizeBy: none
+		sourceColumn: store_hours_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Store Hours Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b999700-7f07-4987-8bc2-3b8a5165c13d
+		sourceLineageTag: store_hours_sort
+		summarizeBy: none
+		sourceColumn: store_hours_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '46 - Order Time' = entity
+		mode: directLake
+		source
+			entityName: dim_order_time
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

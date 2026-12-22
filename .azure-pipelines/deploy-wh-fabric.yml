@@ -1,0 +1,75 @@
+# Publishes the wh_css schema (DACPAC) to the Fabric Warehouse for one environment.
+# Automatic: every push to fabric-dev that touches the warehouse projects publishes to Dev (parameter default).
+# Test/Prod: normally released by release-fabric.yml on merge to main; queue this manually only for a one-off publish.
+# The service connection's principal needs Contributor on the target CSS-Data-* workspace.
+trigger:
+  branches:
+    include:
+      - fabric-dev
+  paths:
+    include:
+      - fabric/warehouse/*
+      - data_platform/ops/deploy-wh-fabric.ps1
+      - .azure-pipelines/deploy-wh-fabric.yml
+pr: none
+
+parameters:
+  - name: environment
+    displayName: 'Target Fabric environment'
+    type: string
+    default: 'Dev'
+    values:
+      - 'Dev'
+      - 'Test'
+      - 'Prod'
+  - name: allowDataLoss
+    displayName: 'Allow data loss (only for intended column type changes)'
+    type: boolean
+    default: false
+
+variables:
+  # Fill each SQL endpoint from its workspace: wh_css > Settings > SQL endpoint
+  - ${{ if eq(parameters.environment, 'Dev') }}:
+      - name: SQL_ENDPOINT
+        value: '<dev-sql-endpoint>.datawarehouse.fabric.microsoft.com'
+      - name: AZURE_SERVICE_CONNECTION
+        value: 'Azure-Dev'
+  - ${{ if eq(parameters.environment, 'Test') }}:
+      - name: SQL_ENDPOINT
+        value: '<test-sql-endpoint>.datawarehouse.fabric.microsoft.com' # CSS-Data-Test wh_css (case-insensitive, created 2026-12-20)
+      - name: AZURE_SERVICE_CONNECTION
+        value: 'Azure-Dev'
+  - ${{ if eq(parameters.environment, 'Prod') }}:
+      - name: SQL_ENDPOINT
+        value: '<prod-sql-endpoint>.datawarehouse.fabric.microsoft.com' # CSS-Data-Prod wh_css (case-insensitive, created 2026-12-21)
+      - name: AZURE_SERVICE_CONNECTION
+        value: 'Azure-Prod'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+  - deployment: PublishWarehouse
+    displayName: 'Publish wh_css to Fabric ${{ parameters.environment }}'
+    environment: 'fabric-${{ lower(parameters.environment) }}'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+
+            - task: UseDotNet@2
+              displayName: 'Setup .NET SDK'
+              inputs:
+                packageType: 'sdk'
+                version: '8.0.x'
+
+            - task: AzureCLI@2
+              displayName: 'Build and publish wh_css DACPAC'
+              inputs:
+                azureSubscription: '$(AZURE_SERVICE_CONNECTION)'
+                scriptType: 'pscore'
+                scriptLocation: 'scriptPath'
+                scriptPath: 'data_platform/ops/deploy-wh-fabric.ps1'
+                # Allow data loss switch from the run parameter; renders -AllowDataLoss:$True or -AllowDataLoss:$False
+                arguments: '-SqlEndpoint "$(SQL_ENDPOINT)" -AllowDataLoss:$${{ parameters.allowDataLoss }}'

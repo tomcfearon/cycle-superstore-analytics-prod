@@ -1,0 +1,47 @@
+CREATE VIEW -- OR ALTER
+[stg].[vw_stg_bizimply_timecards]
+AS
+SELECT [Bizimply Unique ID] AS bizimply_unique_id,
+       [First Name] AS first_name,
+       [Last Name] AS last_name,
+       [Employee Number] AS employee_number,
+       [Department] AS department,
+       TRY_CAST ([Monday] AS DECIMAL (10, 2)) AS monday_hours,
+       TRY_CAST ([Tuesday] AS DECIMAL (10, 2)) AS tuesday_hours,
+       TRY_CAST ([Wednesday] AS DECIMAL (10, 2)) AS wednesday_hours,
+       TRY_CAST ([Thursday] AS DECIMAL (10, 2)) AS thursday_hours,
+       TRY_CAST ([Friday] AS DECIMAL (10, 2)) AS friday_hours,
+       TRY_CAST ([Saturday] AS DECIMAL (10, 2)) AS saturday_hours,
+       TRY_CAST ([Sunday] AS DECIMAL (10, 2)) AS sunday_hours,
+       TRY_CAST ([Total Regular] AS DECIMAL (10, 2)) AS total_regular_hours,
+       TRY_CAST ([Total Sunday] AS DECIMAL (10, 2)) AS total_sunday_hours,
+       TRY_CAST ([Total Paid Hours] AS DECIMAL (10, 2)) AS total_paid_hours,
+       TRY_CAST ([Base Pay Rate] AS DECIMAL (10, 2)) AS base_pay_rate,
+       TRY_CAST ([Paid Time Off] AS DECIMAL (10, 2)) AS paid_time_off_hours,
+       TRY_CAST ([Paid Sick] AS DECIMAL (10, 2)) AS paid_sick_hours,
+       TRY_CAST ([Cash Extras 1] AS DECIMAL (10, 2)) AS cash_extras_1,
+       ingested_time
+FROM   ( -- lh_bronze is case-sensitive: text columns converted to the warehouse's case-insensitive collation
+    SELECT [Bizimply Unique ID] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Bizimply Unique ID],
+    [First Name] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [First Name],
+    [Last Name] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Last Name],
+    [Employee Number] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Employee Number],
+    [Department] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Department],
+    [Monday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Monday],
+    [Tuesday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Tuesday],
+    [Wednesday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Wednesday],
+    [Thursday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Thursday],
+    [Friday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Friday],
+    [Saturday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Saturday],
+    [Sunday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Sunday],
+    [Total Regular] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Total Regular],
+    [Total Sunday] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Total Sunday],
+    [Total Paid Hours] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Total Paid Hours],
+    [Base Pay Rate] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Base Pay Rate],
+    [Column6] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Column6],
+    [Paid Time Off] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Paid Time Off],
+    [Paid Sick] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Paid Sick],
+    [Cash Extras 1] COLLATE Latin1_General_100_CI_AS_KS_WS_SC_UTF8 AS [Cash Extras 1],
+    [ingested_time]
+    FROM [lh_bronze].[raw_payroll].[bizimply_timecards]) AS [bizimply_timecards]
+WHERE  [Bizimply Unique ID] <> 'Totals'; -- the Bizimply export appends a non-employee totals row per file

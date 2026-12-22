@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_ingest_xero"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "22e54f91-f6ba-4135-8843-0e97d93dd8f5"
+  }
+}

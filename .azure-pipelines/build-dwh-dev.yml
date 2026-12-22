@@ -1,0 +1,26 @@
+# Manual only: run it from Pipelines when you want a cloud build. Pushes are already built by deploy-wh-fabric.yml
+# (fabric-dev → Dev) and release-fabric.yml (fabric-main → Test/Prod); local builds: dotnet build.
+trigger: none
+
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+jobs:
+  - job: Build
+    displayName: 'Build Fabric wh_css Project'
+    steps:
+      - task: UseDotNet@2
+        displayName: 'Setup .NET SDK'
+        inputs:
+          packageType: 'sdk'
+          version: '8.0.x'
+
+      # Build the lh_bronze reference first; it refreshes references/lh_bronze.dacpac used by wh_css
+      - pwsh: dotnet build "fabric/warehouse/lh_bronze_schema/lh_bronze_schema.sqlproj" -c Release
+        displayName: 'Build lh_bronze reference project'
+
+      # Validation only: deploy-wh-fabric.yml publishes the DACPAC
+      - pwsh: dotnet build "fabric/warehouse/wh_css/wh_css.sqlproj" -c Release
+        displayName: 'Build wh_css warehouse project'

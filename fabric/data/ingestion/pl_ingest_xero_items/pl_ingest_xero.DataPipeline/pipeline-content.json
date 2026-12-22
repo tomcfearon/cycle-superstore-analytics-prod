@@ -1,0 +1,100 @@
+{
+  "properties": {
+    "description": "Runs nb_ingest_xero (Xero API into lh_bronze.raw_xero), then logs the three tables. Replaces ADF \"Xero Finance\" + the Azure Function.",
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "6f1d2c4a-8b3e-4f7a-9c5d-2e8a1b7c3d90",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {}
+        },
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "run_nb_ingest_xero",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@createArray('raw_xero.Invoices', 'raw_xero.BankTransactions', 'raw_xero.Accounts')",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Script",
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "text": {
+                      "value": "@concat('INSERT INTO [meta].[refresh_log] (table_name, layer_name, refresh_utc) VALUES (''', toLower(item()), ''', ''', toLower(first(split(item(), '.'))), ''', SYSUTCDATETIME());')",
+                      "type": "Expression"
+                    },
+                    "type": "NonQuery"
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "00:10:00"
+              },
+              "linkedService": {
+                "name": "wh_css",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+                    "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+                    "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "log_refresh",
+              "description": "Appends the load to meta.refresh_log.",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "foreach_xero_table",
+        "dependsOn": [
+          {
+            "activity": "run_nb_ingest_xero",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {},
+    "libraryVariables": {
+      "vl_css_wh_artifact_id": {
+        "type": "String",
+        "variableName": "wh_artifact_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_workspace_id": {
+        "type": "String",
+        "variableName": "wh_workspace_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_endpoint": {
+        "type": "String",
+        "variableName": "wh_endpoint",
+        "libraryName": "vl_css"
+      }
+    }
+  }
+}

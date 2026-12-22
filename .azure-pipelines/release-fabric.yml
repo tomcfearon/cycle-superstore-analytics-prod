@@ -1,0 +1,254 @@
+# Fabric release: every merge to fabric-main promotes Dev → Test → Prod.
+# fabric-main is the Fabric release branch until cutover (main still releases the Azure platform); at cutover
+# fabric-main merges into main and this trigger moves to main.
+#
+#   Test  (automatic)        deploy items Dev→Test → DACPAC → optional reloads → pl_load_marts check
+#   Prod  (if Test passed)   deploy items Test→Prod → DACPAC → optional reloads → Reporting Dev→Prod
+#
+# Before merging: Fabric CSS-Data-Dev must be up to date with the branch (Source control > Update all), because the
+# deployment pipeline copies what is in the Dev workspace, not what is in Git.
+#
+# Choosing the Test load on an automatic (merge) run — put a token in the PR title (it becomes the merge commit title):
+#   [skip test load]                         no pl_load_marts in Test (quick changes)
+#   [full test load]                         full reload of every mart in Test (slow, costs capacity)
+#   [reload: marts.usp_load_dim_product]     after a new column: full reload of just these loaders, in Test and Prod
+# Manual runs: Run pipeline and choose the same options from the parameters below.
+#
+# Setup (once): see "Environments and release" and "Getting started" in the README.
+
+trigger:
+  branches:
+    include:
+      - fabric-main # temporary Fabric release branch; becomes main at cutover
+  paths:
+    include:
+      - fabric/*
+      - data_platform/ops/deploy-wh-fabric.ps1
+      - data_platform/ops/deploy-fabric-stage.ps1
+      - data_platform/ops/run-fabric-pipeline.ps1
+      - data_platform/ops/invoke-wh-procedures.ps1
+      - data_platform/ops/rebind-direct-lake-model.ps1
+      - .azure-pipelines/release-fabric.yml
+pr: none
+
+parameters:
+  - name: testLoad
+    displayName: 'Test marts load (pl_load_marts in CSS-Data-Test)'
+    type: string
+    default: 'last_year'
+    values:
+      - 'last_year'     # empty the incremental tables, then load only the last testLoadDays days (default; cheap)
+      - 'incremental'   # normal incremental load on top of what Test already has
+      - 'full'          # full reload of everything (slow, costs capacity)
+      - 'skip'          # no Test load: items and DACPAC still go to Test, because Prod is deployed from Test
+  - name: testLoadDays
+    displayName: 'Days to load in Test for last_year'
+    type: number
+    default: 365
+  - name: reloadProcedures
+    displayName: 'Loaders to fully reload in Test and Prod after a column change (comma-separated, or none)'
+    type: string
+    default: 'none'
+  - name: deployReporting
+    displayName: 'Also deploy CSS-Reporting Dev → Prod (semantic model and reports)'
+    type: boolean
+    default: true
+  - name: allowDataLoss
+    displayName: 'DACPAC: allow data loss (only for intended column type changes)'
+    type: boolean
+    default: false
+
+variables:
+  # Fabric deployment pipelines (Fabric portal > Deployment pipelines)
+  DATA_DEPLOYMENT_PIPELINE_ID: '922c4914-3117-4e3a-8864-0585871fe94c'       # CSS-Data: Development → Test → Production
+  REPORTING_DEPLOYMENT_PIPELINE_ID: '128e3195-17ec-46d9-852e-3741a24ea7c5'  # CSS-Reporting: Development → Production
+  # wh_css SQL endpoints (same values as deploy-wh-fabric.yml)
+  TEST_SQL_ENDPOINT: '<test-sql-endpoint>.datawarehouse.fabric.microsoft.com'
+  PROD_SQL_ENDPOINT: '<prod-sql-endpoint>.datawarehouse.fabric.microsoft.com'
+  TEST_WORKSPACE_ID: '1d38c004-9ec8-44ef-bb3f-3cbe48da6e4b'                 # CSS-Data-Test
+  REPORTING_PROD_WORKSPACE_ID: 'cd0f8ebe-0e92-40ff-ae0e-f2661ca8613b'       # CSS-Reporting-Prod
+  # OneLake addresses of wh_css (workspace id / warehouse id): the model is committed reading Dev's
+  DEV_WH_ONELAKE_URL: 'https://onelake.dfs.fabric.microsoft.com/39001399-bb09-4657-ba28-694c1c55a72e/b12974f4-a763-42fd-a40b-3403b833992c'
+  PROD_WH_ONELAKE_URL: 'https://onelake.dfs.fabric.microsoft.com/e83a859d-b644-41b0-8910-86a65e39cc27/4e0965c5-c129-4f7a-a385-cf1b4c77dcf6'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  # ── Work out what this run does: manual parameters, or tokens in the merge commit title on automatic runs ──
+  - stage: Plan
+    jobs:
+      - job: resolve
+        steps:
+          - checkout: none
+          - pwsh: |
+              $mode    = '${{ parameters.testLoad }}'
+              $reload  = '${{ parameters.reloadProcedures }}'
+              $message = $env:COMMIT_MESSAGE
+              # Automatic runs have no parameter choice, so the merge commit title can override the defaults
+              if ($env:BUILD_REASON -ne 'Manual') {
+                  if ($message -match '\[skip test load\]') { $mode = 'skip' }
+                  if ($message -match '\[full test load\]') { $mode = 'full' }
+                  if ($message -match '\[reload:\s*([^\]]+)\]') { $reload = $Matches[1] }
+              }
+              # pl_load_marts parameters for each mode (reprocess_days: incremental loaders only take the last N days)
+              $params = switch ($mode) {
+                  'last_year'   { @{ force_full_load = $true;  reprocess_days = ${{ parameters.testLoadDays }} } }
+                  'incremental' { @{ force_full_load = $false; reprocess_days = 0 } }
+                  'full'        { @{ force_full_load = $true;  reprocess_days = 0 } }
+                  default       { $null }
+              }
+              $json = if ($params) { $params | ConvertTo-Json -Compress } else { '' }
+              Write-Host "Test load: $mode $json"
+              Write-Host "Reload procedures: $reload"
+              Write-Host "##vso[task.setvariable variable=TEST_LOAD;isOutput=true]$mode"
+              Write-Host "##vso[task.setvariable variable=TEST_LOAD_PARAMS;isOutput=true]$json"
+              Write-Host "##vso[task.setvariable variable=RELOAD_PROCEDURES;isOutput=true]$reload"
+            name: settings
+            displayName: 'Resolve run options'
+            env:
+              COMMIT_MESSAGE: $(Build.SourceVersionMessage)
+
+  # ── Test: proves the DACPAC publishes and the loaders run, before anything reaches Prod ──
+  - stage: Test
+    dependsOn: Plan
+    variables:
+      TEST_LOAD: $[ stageDependencies.Plan.resolve.outputs['settings.TEST_LOAD'] ]
+      TEST_LOAD_PARAMS: $[ stageDependencies.Plan.resolve.outputs['settings.TEST_LOAD_PARAMS'] ]
+      RELOAD_PROCEDURES: $[ stageDependencies.Plan.resolve.outputs['settings.RELOAD_PROCEDURES'] ]
+    jobs:
+      - deployment: release_test
+        displayName: 'Release to CSS-Data-Test'
+        environment: 'fabric-test'
+        timeoutInMinutes: 180
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: UseDotNet@2
+                  displayName: 'Setup .NET SDK'
+                  inputs:
+                    packageType: 'sdk'
+                    version: '8.0.x'
+
+                # Pipelines, notebooks, variable library (not wh_css, lh_bronze or migration notebooks)
+                - task: AzureCLI@2
+                  displayName: 'Deploy items: Development → Test'
+                  inputs:
+                    azureSubscription: 'Azure-Dev'
+                    scriptType: 'pscore'
+                    scriptLocation: 'scriptPath'
+                    scriptPath: 'data_platform/ops/deploy-fabric-stage.ps1'
+                    arguments: '-DeploymentPipelineId "$(DATA_DEPLOYMENT_PIPELINE_ID)" -SourceStageName "Development" -TargetStageName "Test"'
+
+                # Schema after items: nothing runs in between, and a new environment (empty lh_bronze) gets its pipelines even if the
+                # DACPAC cannot publish yet (its views need bronze tables that only the ingestion pipelines create)
+                - task: AzureCLI@2
+                  displayName: 'DACPAC: publish wh_css to Test'
+                  inputs:
+                    azureSubscription: 'Azure-Dev'
+                    scriptType: 'pscore'
+                    scriptLocation: 'scriptPath'
+                    scriptPath: 'data_platform/ops/deploy-wh-fabric.ps1'
+                    arguments: '-SqlEndpoint "$(TEST_SQL_ENDPOINT)" -AllowDataLoss:$${{ parameters.allowDataLoss }}'
+
+                # Quick-change path: fully reload just the named loaders (e.g. after adding a column)
+                - task: AzureCLI@2
+                  displayName: 'Reload named loaders in Test'
+                  condition: and(succeeded(), ne(variables['RELOAD_PROCEDURES'], 'none'), ne(variables['RELOAD_PROCEDURES'], ''))
+                  inputs:
+                    azureSubscription: 'Azure-Dev'
+                    scriptType: 'pscore'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: './data_platform/ops/invoke-wh-procedures.ps1 -SqlEndpoint "$(TEST_SQL_ENDPOINT)" -Procedures $env:RELOAD_PROCEDURES'
+                  env:
+                    RELOAD_PROCEDURES: $(RELOAD_PROCEDURES)
+
+                # Marts load check; skipped with testLoad = skip / [skip test load]
+                - task: AzureCLI@2
+                  displayName: 'Run pl_load_marts in Test'
+                  condition: and(succeeded(), ne(variables['TEST_LOAD'], 'skip'))
+                  inputs:
+                    azureSubscription: 'Azure-Dev'
+                    scriptType: 'pscore'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: './data_platform/ops/run-fabric-pipeline.ps1 -WorkspaceId "$(TEST_WORKSPACE_ID)" -PipelineName "pl_load_marts" -ParametersJson $env:TEST_LOAD_PARAMS'
+                  env:
+                    TEST_LOAD_PARAMS: $(TEST_LOAD_PARAMS)
+
+  # ── Prod: runs automatically once every Test step has succeeded (no approval: merging is the approval) ──
+  - stage: Prod
+    dependsOn:
+      - Plan
+      - Test
+    condition: succeeded()
+    variables:
+      RELOAD_PROCEDURES: $[ stageDependencies.Plan.resolve.outputs['settings.RELOAD_PROCEDURES'] ]
+    jobs:
+      - deployment: release_prod
+        displayName: 'Release to CSS-Data-Prod'
+        environment: 'fabric-prod'
+        timeoutInMinutes: 120
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: UseDotNet@2
+                  displayName: 'Setup .NET SDK'
+                  inputs:
+                    packageType: 'sdk'
+                    version: '8.0.x'
+
+                # Prod receives exactly what was checked in Test
+                - task: AzureCLI@2
+                  displayName: 'Deploy items: Test → Production'
+                  inputs:
+                    azureSubscription: 'Azure-Prod'
+                    scriptType: 'pscore'
+                    scriptLocation: 'scriptPath'
+                    scriptPath: 'data_platform/ops/deploy-fabric-stage.ps1'
+                    arguments: '-DeploymentPipelineId "$(DATA_DEPLOYMENT_PIPELINE_ID)" -SourceStageName "Test" -TargetStageName "Production"'
+
+                # Schema after items (same reason as in Test)
+                - task: AzureCLI@2
+                  displayName: 'DACPAC: publish wh_css to Prod'
+                  inputs:
+                    azureSubscription: 'Azure-Prod'
+                    scriptType: 'pscore'
+                    scriptLocation: 'scriptPath'
+                    scriptPath: 'data_platform/ops/deploy-wh-fabric.ps1'
+                    arguments: '-SqlEndpoint "$(PROD_SQL_ENDPOINT)" -AllowDataLoss:$${{ parameters.allowDataLoss }}'
+
+                - task: AzureCLI@2
+                  displayName: 'Reload named loaders in Prod'
+                  condition: and(succeeded(), ne(variables['RELOAD_PROCEDURES'], 'none'), ne(variables['RELOAD_PROCEDURES'], ''))
+                  inputs:
+                    azureSubscription: 'Azure-Prod'
+                    scriptType: 'pscore'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: './data_platform/ops/invoke-wh-procedures.ps1 -SqlEndpoint "$(PROD_SQL_ENDPOINT)" -Procedures $env:RELOAD_PROCEDURES'
+                  env:
+                    RELOAD_PROCEDURES: $(RELOAD_PROCEDURES)
+
+                # Semantic model and reports (the next step points the model at Data-Prod)
+                - ${{ if eq(parameters.deployReporting, true) }}:
+                    - task: AzureCLI@2
+                      displayName: 'Deploy reporting: Development → Production'
+                      inputs:
+                        azureSubscription: 'Azure-Prod'
+                        scriptType: 'pscore'
+                        scriptLocation: 'scriptPath'
+                        scriptPath: 'data_platform/ops/deploy-fabric-stage.ps1'
+                        arguments: '-DeploymentPipelineId "$(REPORTING_DEPLOYMENT_PIPELINE_ID)" -SourceStageName "Development" -TargetStageName "Production"'
+
+                    # The model arrives still reading Data-Dev (its OneLake address must be a literal); point it at Data-Prod
+                    - task: AzureCLI@2
+                      displayName: 'Point CSS_Enterprise_Base_2 at Data-Prod'
+                      inputs:
+                        azureSubscription: 'Azure-Prod'
+                        scriptType: 'pscore'
+                        scriptLocation: 'scriptPath'
+                        scriptPath: 'data_platform/ops/rebind-direct-lake-model.ps1'
+                        arguments: '-WorkspaceId "$(REPORTING_PROD_WORKSPACE_ID)" -ModelName "CSS_Enterprise_Base_2" -FromUrl "$(DEV_WH_ONELAKE_URL)" -ToUrl "$(PROD_WH_ONELAKE_URL)"'

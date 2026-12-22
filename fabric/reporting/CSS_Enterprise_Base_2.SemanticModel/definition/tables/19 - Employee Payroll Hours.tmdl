@@ -1,0 +1,97 @@
+table '19 - Employee Payroll Hours'
+	lineageTag: 3ef28b97-30fe-4ac0-9b55-276225e2a838
+	sourceLineageTag: [marts].[fct_employee_payroll_hours]
+
+	column 'Bizimply Reference Number'
+		dataType: string
+		lineageTag: d0f1742a-b191-463a-8887-8763460f081c
+		sourceLineageTag: bizimply_ref_numb
+		summarizeBy: none
+		sourceColumn: bizimply_ref_numb
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7482663e-5aaf-4c80-ba04-48266a875db5
+		sourceLineageTag: employee_key
+		summarizeBy: count
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7188b9f2-2e83-4d78-ae5b-dcd5332e9436
+		sourceLineageTag: week_start_date
+		summarizeBy: none
+		sourceColumn: week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Shift Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5393e12e-d116-437a-93ca-2e8ae3305d12
+		sourceLineageTag: shift_date
+		summarizeBy: none
+		sourceColumn: shift_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hours
+		dataType: decimal
+		lineageTag: d7f7607b-ebac-40fe-a0f9-81a7eed7987d
+		sourceLineageTag: hours
+		summarizeBy: sum
+		sourceColumn: hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Base Pay Rate'
+		dataType: decimal
+		lineageTag: 1829a833-4962-4582-b5f7-f1cfd96da7ff
+		sourceLineageTag: base_pay_rate
+		summarizeBy: sum
+		sourceColumn: base_pay_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Paid Amount Per Week'
+		dataType: decimal
+		lineageTag: 5655c907-f793-480c-9afc-3bbb7a6b351f
+		sourceLineageTag: paid_amount_per_week
+		summarizeBy: sum
+		sourceColumn: paid_amount_per_week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Employee Unmatched'
+		dataType: int64
+		formatString: 0
+		lineageTag: 373f5de7-801e-4ecd-8724-b51f9a040f67
+		sourceLineageTag: is_employee_unmatched
+		summarizeBy: sum
+		sourceColumn: is_employee_unmatched
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '19 - Employee Payroll Hours' = entity
+		mode: directLake
+		source
+			entityName: fct_employee_payroll_hours
+			schemaName: marts
+			expressionSource: 'DirectLake - wh_css'
+

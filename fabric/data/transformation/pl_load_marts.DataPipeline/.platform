@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_load_marts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "84379d5c-7e89-4d21-82bb-3cad5be13f1f"
+  }
+}

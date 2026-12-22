@@ -1,0 +1,17 @@
+table '63 - Toggle'
+	lineageTag: 44d6536c-e521-4ede-b41f-e7c4d238ad9d
+
+	column On
+		lineageTag: efe23c80-91e7-44c6-91dc-415fb25e1ec7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [On]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '63 - Toggle' = calculated
+		mode: import
+		source = ROW("On", "On")
+
+	annotation PBI_Id = d3c6185a927a4052bf7724165ec55eb2
+

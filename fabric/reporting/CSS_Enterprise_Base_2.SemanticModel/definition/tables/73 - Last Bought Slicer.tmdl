@@ -1,0 +1,32 @@
+table '73 - Last Bought Slicer'
+	lineageTag: 6d45ee1f-a22d-43a8-b1d2-9baa8c4311c5
+
+	column Date
+		formatString: General Date
+		lineageTag: 518c5e82-90db-462e-afee-7c4044169d2d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '73 - Last Bought Slicer' = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        FILTER(
+				            ADDCOLUMNS(
+				                VALUES( '42 - Product'[Product Model] ),
+				                "@LastBought", CALCULATE( MAX( '12 - Purchase Orders'[Document Date] ) ),
+				                "@SOH", [Stock On Hand]
+				            ),
+				            NOT ISBLANK( [@LastBought] ) && [@SOH] > 0
+				        ),
+				        "Date", [@LastBought]
+				    )
+				)
+
+	annotation PBI_Id = 1964dce9c5c74d5da9edfac88589e077
+

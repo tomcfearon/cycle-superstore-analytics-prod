@@ -1,0 +1,351 @@
+{
+  "properties": {
+    "description": "Copies Web DB (Css2) tables into lh_bronze. Tables come from meta.source_table_config (source_system = web). table_name: blank = all enabled tables, or one or more comma-separated names. force_full_load: true = overwrite every selected table.",
+    "activities": [
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": {
+              "value": "WITH requested AS (SELECT LTRIM(RTRIM(value)) AS name FROM STRING_SPLIT('@{replace(coalesce(pipeline().parameters.table_name, ''), '''', '''''')}', ',') WHERE LTRIM(RTRIM(value)) <> ''), last_refresh AS (SELECT table_name, MAX(refresh_utc) AS last_refresh_utc FROM meta.refresh_log GROUP BY table_name), load_plan AS (SELECT c.source_table, c.target_schema, c.target_table, ISNULL(c.primary_key, '') AS key_columns, ISNULL(c.source_query, CONCAT('SELECT * FROM ', QUOTENAME(c.source_schema), '.', QUOTENAME(c.source_table))) AS base_query, c.watermark_column, r.last_refresh_utc, CASE WHEN c.is_incremental = 1 AND @{if(pipeline().parameters.force_full_load, '1', '0')} = 0 AND r.last_refresh_utc IS NOT NULL THEN 'upsert' ELSE 'overwrite' END AS load_mode FROM meta.source_table_config AS c LEFT JOIN last_refresh AS r ON r.table_name = LOWER(CONCAT(c.target_schema, '.', c.target_table)) WHERE c.source_system = 'web' AND c.is_enabled = 1 AND (NOT EXISTS (SELECT 1 FROM requested) OR c.source_table IN (SELECT name FROM requested) OR c.target_table IN (SELECT name FROM requested))) SELECT source_table, target_schema, target_table, key_columns, load_mode, CONCAT(base_query, CASE WHEN load_mode = 'upsert' THEN CONCAT(' WHERE ', watermark_column, ' > ''', CONVERT(varchar(23), DATEADD(HOUR, -1, last_refresh_utc), 126), '''') ELSE '' END) AS source_query, CONCAT(target_schema, '.', target_table) AS log_table_name FROM load_plan",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "00:10:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "linkedService": {
+              "name": "wh_css",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+                  "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+                  "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": false
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "lookup_source_tables",
+        "description": "Tables to load from meta.source_table_config (source_system = web).",
+        "dependsOn": []
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@and(not(empty(coalesce(pipeline().parameters.table_name, ''))), equals(activity('lookup_source_tables').output.count, 0))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "Fail",
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('No enabled web tables in meta.source_table_config match table_name: ', pipeline().parameters.table_name)",
+                  "type": "Expression"
+                },
+                "errorCode": "50002"
+              },
+              "name": "fail_no_tables_matched",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "if_no_tables_matched",
+        "dependsOn": [
+          {
+            "activity": "lookup_source_tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": false,
+          "batchCount": 6,
+          "items": {
+            "value": "@activity('lookup_source_tables').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "IfCondition",
+              "typeProperties": {
+                "expression": {
+                  "value": "@equals(item().load_mode, 'upsert')",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "type": "Copy",
+                    "typeProperties": {
+                      "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                          "value": "@item().source_query",
+                          "type": "Expression"
+                        },
+                        "partitionOption": "None",
+                        "queryTimeout": "02:00:00",
+                        "datasetSettings": {
+                          "type": "SqlServerTable",
+                          "typeProperties": {
+                            "database": "Css2"
+                          },
+                          "schema": [],
+                          "externalReferences": {
+                            "connection": "3cc4b993-b34f-486f-bd23-21fa6b718ac5"
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "Upsert",
+                        "applyVOrder": false,
+                        "enableTimestampNtz": false,
+                        "upsertSettings": {
+                          "keys": {
+                            "value": "@split(item().key_columns, ',')",
+                            "type": "Expression"
+                          }
+                        },
+                        "partitionOption": "None",
+                        "datasetSettings": {
+                          "type": "LakehouseTable",
+                          "typeProperties": {
+                            "schema": {
+                              "value": "@item().target_schema",
+                              "type": "Expression"
+                            },
+                            "table": {
+                              "value": "@item().target_table",
+                              "type": "Expression"
+                            }
+                          },
+                          "schema": [],
+                          "linkedService": {
+                            "name": "lh_bronze",
+                            "properties": {
+                              "type": "Lakehouse",
+                              "typeProperties": {
+                                "artifactId": "bfaa185b-4acd-a491-4372-f28f9141ecb9",
+                                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                "rootFolder": "Tables"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                          "allowDataTruncation": true,
+                          "treatBooleanAsNumber": false
+                        }
+                      },
+                      "enableStaging": true
+                    },
+                    "policy": {
+                      "timeout": "0.02:00:00",
+                      "retry": 1,
+                      "retryIntervalInSeconds": 60,
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "copy_upsert",
+                    "description": "Incremental: rows changed since the watermark, upserted on the config primary key.",
+                    "dependsOn": []
+                  }
+                ],
+                "ifFalseActivities": [
+                  {
+                    "type": "Copy",
+                    "typeProperties": {
+                      "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                          "value": "@item().source_query",
+                          "type": "Expression"
+                        },
+                        "partitionOption": "None",
+                        "queryTimeout": "02:00:00",
+                        "datasetSettings": {
+                          "type": "SqlServerTable",
+                          "typeProperties": {
+                            "database": "Css2"
+                          },
+                          "schema": [],
+                          "externalReferences": {
+                            "connection": "3cc4b993-b34f-486f-bd23-21fa6b718ac5"
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "OverwriteSchema",
+                        "applyVOrder": false,
+                        "enableTimestampNtz": false,
+                        "partitionOption": "None",
+                        "datasetSettings": {
+                          "type": "LakehouseTable",
+                          "typeProperties": {
+                            "schema": {
+                              "value": "@item().target_schema",
+                              "type": "Expression"
+                            },
+                            "table": {
+                              "value": "@item().target_table",
+                              "type": "Expression"
+                            }
+                          },
+                          "schema": [],
+                          "linkedService": {
+                            "name": "lh_bronze",
+                            "properties": {
+                              "type": "Lakehouse",
+                              "typeProperties": {
+                                "artifactId": "bfaa185b-4acd-a491-4372-f28f9141ecb9",
+                                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                "rootFolder": "Tables"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "annotations": []
+                        }
+                      },
+                      "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                          "allowDataTruncation": true,
+                          "treatBooleanAsNumber": false
+                        }
+                      },
+                      "enableStaging": false
+                    },
+                    "policy": {
+                      "timeout": "0.02:00:00",
+                      "retry": 1,
+                      "retryIntervalInSeconds": 60,
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "copy_overwrite",
+                    "description": "Full load: replaces the lh_bronze table (creates it on first load).",
+                    "dependsOn": []
+                  }
+                ]
+              },
+              "name": "if_upsert",
+              "dependsOn": []
+            },
+            {
+              "type": "Script",
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "text": {
+                      "value": "@concat('INSERT INTO [meta].[refresh_log] (table_name, layer_name, refresh_utc) VALUES (''', toLower(item().log_table_name), ''', ''', toLower(first(split(item().log_table_name, '.'))), ''', SYSUTCDATETIME());')",
+                      "type": "Expression"
+                    },
+                    "type": "NonQuery"
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "00:10:00"
+              },
+              "linkedService": {
+                "name": "wh_css",
+                "properties": {
+                  "type": "DataWarehouse",
+                  "typeProperties": {
+                    "endpoint": "@pipeline().libraryVariables.vl_css_wh_endpoint",
+                    "artifactId": "@pipeline().libraryVariables.vl_css_wh_artifact_id",
+                    "workspaceId": "@pipeline().libraryVariables.vl_css_wh_workspace_id"
+                  },
+                  "annotations": []
+                }
+              },
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "log_refresh",
+              "description": "Appends the load to meta.refresh_log.",
+              "dependsOn": [
+                {
+                  "activity": "if_upsert",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "name": "foreach_source_table",
+        "dependsOn": [
+          {
+            "activity": "lookup_source_tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "table_name": {
+        "type": "string",
+        "defaultValue": ""
+      },
+      "force_full_load": {
+        "type": "bool",
+        "defaultValue": false
+      }
+    },
+    "libraryVariables": {
+      "vl_css_wh_artifact_id": {
+        "type": "String",
+        "variableName": "wh_artifact_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_workspace_id": {
+        "type": "String",
+        "variableName": "wh_workspace_id",
+        "libraryName": "vl_css"
+      },
+      "vl_css_wh_endpoint": {
+        "type": "String",
+        "variableName": "wh_endpoint",
+        "libraryName": "vl_css"
+      }
+    }
+  }
+}

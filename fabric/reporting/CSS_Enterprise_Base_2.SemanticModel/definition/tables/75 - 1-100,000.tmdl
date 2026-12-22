@@ -1,0 +1,20 @@
+table '75 - 1-100,000'
+	lineageTag: d670551a-bd23-49e8-87fb-4f60e17c9cc7
+
+	column Value
+		formatString: 0
+		lineageTag: de7d8786-28bd-43f5-95c7-8d324a65089c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '75 - 1-100,000' = calculated
+		mode: import
+		source =
+				
+				GENERATESERIES(1, 100000, 1)
+
+	annotation PBI_Id = 8f0a203ecfff4f4f9624da4335eb7058
+
